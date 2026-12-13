@@ -1,0 +1,168 @@
+name: Сбор новостей
+
+"on":
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Сбор лент
+        shell: python
+        run: |
+          import json, re, html, time
+          import urllib.request, urllib.parse
+          from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
+          import xml.etree.ElementTree as ET
+
+          HEADERS = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+              "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+              "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
+          }
+
+          def q(s):
+              return urllib.parse.quote_plus(s, encoding="utf-8")
+
+          # Живая прямая лента + материалы остальных сайтов через Google Новостей
+          SOURCES = [
+              ("Порт Амур", [
+                  "https://portamur.ru/news/rss.php",
+                  "https://www.portamur.ru/news/rss.php",
+              ]),
+              ("Амур.инфо", [
+                  "https://news.google.com/rss/search?q=" + q("site:amur.info") + "&hl=ru&gl=RU&ceid=RU:ru",
+              ]),
+              ("Амурская правда", [
+                  "https://news.google.com/rss/search?q=" + q("site:ampravda.ru") + "&hl=ru&gl=RU&ceid=RU:ru",
+              ]),
+              ("Зейские огни (Свободный)", [
+                  "https://news.google.com/rss/search?q=" + q("site:gzt-sv.ru") + "&hl=ru&gl=RU&ceid=RU:ru",
+              ]),
+              ("Сводка региона", [
+                  "https://news.google.com/rss/search?q=" + q('"Свободный" Амурская область') + "&hl=ru&gl=RU&ceid=RU:ru",
+              ]),
+              ("Сводка по области", [
+                  "https://news.google.com/rss/search?q=" + q("Амурская область") + "&hl=ru&gl=RU&ceid=RU:ru",
+              ]),
+          ]
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers=HEADERS)
+              with urllib.request.urlopen(req, timeout=40) as r:
+                  return r.read()
+
+          def parse_date(s):
+              if not s:
+                  return ""
+              s = s.strip()
+              try:
+                  return parsedate_to_datetime(s).astimezone(timezone.utc).isoformat()
+              except Exception:
+                  pass
+              try:
+                  d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+                  if d.tzinfo is None:
+                      d = d.replace(tzinfo=timezone.utc)
+                  return d.astimezone(timezone.utc).isoformat()
+              except Exception:
+                  pass
+              m = re.search(r"(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?", s)
+              if m:
+                  y, mo, dd = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                  hh = int(m.group(4) or 0); mm = int(m.group(5) or 0)
+                  return datetime(y, mo, dd, hh, mm, tzinfo=timezone.utc).isoformat()
+              return ""
+
+          def parse_feed(raw):
+              items = []
+              try:
+                  root = ET.fromstring(raw)
+              except Exception:
+                  return items
+              for it in root.iter("item"):
+                  t = (it.findtext("title") or "").strip()
+                  l = (it.findtext("link") or "").strip()
+                  if t and l:
+                      items.append((html.unescape(t), l, parse_date(it.findtext("pubDate") or "")))
+              if not items:
+                  ns = "{http://www.w3.org/2005/Atom}"
+                  for en in root.iter(ns + "entry"):
+                      t = (en.findtext(ns + "title") or "").strip()
+                      le = ""
+                      for lk in en.findall(ns + "link"):
+                          le = lk.get("href") or ""
+                          if le:
+                              break
+                      if t and le:
+                          items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
+              return items
+
+          def clean_title(t, is_google):
+              # Хвост "- Источник" срезаем только у новостей Google:
+              # у прямых лент дефис бывает частью заголовка ("до -38°")
+              if is_google:
+                  t = re.sub(r"\s*-\s*[^-]{3,40}$", "", t).strip()
+              return t or None
+
+          def try_fetch(url, attempts=2):
+              last = None
+              for i in range(attempts):
+                  try:
+                      return fetch(url)
+                  except Exception as e:
+                      last = e
+                      if i < attempts - 1:
+                          time.sleep(4)
+              raise last
+
+          def main():
+              all_items, errors, seen = [], [], set()
+              for name, urls in SOURCES:
+                  for u in urls:
+                      try:
+                          raw = try_fetch(u)
+                          items = parse_feed(raw)
+                          if not items:
+                              errors.append(f"{name}: {u} -> пустая лента")
+                              continue
+                          is_google = "news.google.com" in u
+                          for t, l, d in items[:5]:
+                              if l in seen:
+                                  continue
+                              seen.add(l)
+                              ct = clean_title(t, is_google) or t
+                              all_items.append({"source": name, "title": ct, "link": l, "date": d})
+                          break
+                      except Exception as e:
+                          errors.append(f"{name}: {u} -> {type(e).__name__}")
+                  # пауза между источниками: не дразнить серверы,
+                  # иначе Google Новостей отвечает отказом
+                  time.sleep(2)
+              all_items.sort(key=lambda x: x["date"] or "", reverse=True)
+              out = {
+                  "updated": datetime.now(timezone.utc).isoformat(),
+                  "items": all_items[:20],
+                  "errors": errors,
+              }
+              with open("news.json", "w", encoding="utf-8") as f:
+                  json.dump(out, f, ensure_ascii=False, indent=1)
+              print(f"items={len(out['items'])} errors={len(errors)}")
+
+          main()
+      - name: Коммит news.json
+        run: |
+          git config user.name "news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet || (git commit -m "Обновление новостей" && git push)
