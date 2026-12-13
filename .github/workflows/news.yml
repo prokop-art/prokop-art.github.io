@@ -1,139 +1,131 @@
 name: Сбор новостей
 
-on:
+"on":
   schedule:
-    - cron: "17 */2 * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: news
+  cancel-in-progress: false
+
 jobs:
-  news:
+  collect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Забрать репозиторий
+        uses: actions/checkout@v4
 
-      - name: Сбор лент и запись news.json
+      - name: Собрать ленты и записать news.json
         run: |
-          python3 << 'EOF'
-          import json, re, ssl, urllib.request
+          python3 - <<'PYEOF'
+          import json, re, ssl
           from datetime import datetime, timezone
-          from xml.etree import ElementTree as ET
+          from email.utils import parsedate_to_datetime
+          from urllib.request import urlopen, Request
 
-          UA = {"User-Agent": "Mozilla/5.0 (compatible; NewsBot/1.0)"}
-          CTX = ssl.create_default_context()
-
-          # Каждый источник: имя + варианты адресов ленты (берём первый, что ответит)
           SOURCES = [
-              {"name": "Порт Амур", "feeds": [
-                  "https://www.portamur.ru/feed/",
-                  "https://portamur.ru/feed/",
-                  "https://www.portamur.ru/rss/"]},
-              {"name": "Амур.инфо", "feeds": [
-                  "https://amur.info/rss/",
-                  "https://amur.info/feed/",
-                  "https://riaam.ru/rss/"]},
-              {"name": "Амурская правда", "feeds": [
-                  "https://amurpravda.ru/feed/",
-                  "https://www.amurpravda.ru/rss/"]},
-              {"name": "Зейские огни (Свободный)", "feeds": [
-                  "https://gzt-sv.ru/feed/",
-                  "https://www.gzt-sv.ru/feed/"]},
-              # Гарантированный канал: сводка Google Новостей по Свободному
-              {"name": "Сводка региона", "feeds": [
-                  "https://news.google.com/rss/search?q=%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9+%D0%90%D0%BC%D1%83%D1%80%D1%81%D0%BA%D0%B0%D1%8F+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&hl=ru&gl=RU&ceid=RU:ru"]},
+              {"name": "Порт Амур", "feeds": ["https://portamur.ru/feed/", "https://portamur.ru/rss/", "https://portamur.ru/feed/atom/"]},
+              {"name": "Амур.инфо", "feeds": ["https://amur.info/feed/", "https://amur.info/rss/", "https://amur.info/feed/atom/"]},
+              {"name": "Амурская правда", "feeds": ["https://ampravda.ru/feed/", "https://ampravda.ru/rss/"]},
+              {"name": "Зейские огни (Свободный)", "feeds": ["https://gzt-sv.ru/feed/", "https://gzt-sv.ru/rss/"]},
+              {"name": "Сводка региона", "feeds": ["https://news.google.com/rss/search?q=%22%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%22+%D0%90%D0%BC%D1%83%D1%80%D1%81%D0%BA%D0%B0%D1%8F+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C&hl=ru&gl=RU&ceid=RU:ru"]},
           ]
 
-          MONTHS = {"jan":1,"feb":2,"mar":3,"apr":4,"may":5,"jun":6,"jul":7,
-                    "aug":8,"sep":9,"oct":10,"nov":11,"dec":12}
+          def fetch(url, timeout=15):
+              req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; svobodny-news-bot/1.0)"})
+              with urlopen(req, timeout=timeout) as r:
+                  return r.read().decode("utf-8", "replace")
+
+          def strip_tags(s):
+              import html as _h
+              return _h.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip())
 
           def parse_date(s):
               if not s:
                   return ""
               s = s.strip()
-              # ISO-формат Atom: 2026-12-13T09:15:00+09:00
+              try:
+                  return parsedate_to_datetime(s).astimezone(timezone.utc).isoformat()
+              except Exception:
+                  pass
               try:
                   return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc).isoformat()
-              except ValueError:
+              except Exception:
                   pass
-              # RSS: Sun, 13 Dec 2026 09:15:00 +0900
-              for fmt in ("%a, %d %b %Y %H:%M:%S %z", "%a, %d %b %Y %H:%M:%S", "%d %b %Y %H:%M:%S %z"):
-                  try:
-                      return datetime.strptime(s, fmt).astimezone(timezone.utc).isoformat()
-                  except ValueError:
-                      continue
-              # Запасной: только дата без времени
-              m = re.search(r"(\d{1,2})\s+([A-Za-zА-Яа-я]{3,8})\s+(\d{4})", s)
-              if m and m.group(2).lower()[:3] in MONTHS:
-                  try:
-                      return datetime(int(m.group(3)), MONTHS[m.group(2).lower()[:3]], int(m.group(1)), tzinfo=timezone.utc).isoformat()
-                  except ValueError:
-                      pass
+              m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", s)
+              if m:
+                  return "%s-%02d-%02dT00:00:00+00:00" % (m.group(3), int(m.group(2)), int(m.group(1)))
               return ""
 
-          def fetch(url):
-              req = urllib.request.Request(url, headers=UA)
-              with urllib.request.urlopen(req, timeout=20, context=CTX) as r:
-                  return r.read()
-
-          def parse_feed(raw):
-              """Разбирает RSS 2.0 и Atom. Возвращает [(title, link, date)]."""
+          def parse_feed(xml, source_name):
               items = []
-              try:
-                  root = ET.fromstring(raw)
-              except ET.ParseError:
-                  return items
-              # RSS 2.0
-              for it in root.iter("item"):
-                  t = (it.findtext("title") or "").strip()
-                  l = (it.findtext("link") or "").strip()
-                  d = it.findtext("pubDate")
-                  if t and l:
-                      items.append((t, l, parse_date(d)))
-              # Atom
-              ns = "{http://www.w3.org/2005/Atom}"
-              for it in root.iter(ns + "entry"):
-                  t = (it.findtext(ns + "title") or "").strip()
-                  le = it.find(ns + "link")
-                  l = le.get("href") if le is not None else ""
-                  d = it.findtext(ns + "updated") or it.findtext(ns + "published")
-                  if t and l:
-                      items.append((t, l, d))
+              for chunk in re.findall(r"<item>(.*?)</item>|<entry[^>]*>(.*?)</entry>", xml, re.S):
+                  body = chunk[0] or chunk[1]
+                  tm = re.search(r"<title[^>]*>(.*?)</title>", body, re.S)
+                  if not tm:
+                      continue
+                  title = strip_tags(tm.group(1))
+                  if not title:
+                      continue
+                  lm = re.search(r"<link[^>]*href=['\"]([^'\"]+)['\"]", body)
+                  if not lm:
+                      lm = re.search(r"<link[^>]*>(.*?)</link>", body, re.S)
+                  link = strip_tags(lm.group(1)) if lm else ""
+                  dm = re.search(r"<pubDate[^>]*>(.*?)</pubDate>|<updated[^>]*>(.*?)</updated>|<published[^>]*>(.*?)</published>", body, re.S)
+                  date = parse_date(next((g for g in (dm.groups() if dm else []) if g), ""))
+                  desc = ""
+                  dm2 = re.search(r"<description[^>]*>(.*?)</description>|<summary[^>]*>(.*?)</summary>", body, re.S)
+                  if dm2:
+                      desc = strip_tags(dm2.group(1) or dm2.group(2))[:160]
+                  items.append({"title": title, "link": link, "date": date, "source": source_name, "summary": desc})
               return items
 
-          result = []
-          errors = []
+          all_items = []
           for src in SOURCES:
-              got = None
-              for url in src["feeds"]:
+              got = False
+              for feed in src["feeds"]:
                   try:
-                      got = parse_feed(fetch(url))
-                      if got:
+                      xml = fetch(feed)
+                      items = parse_feed(xml, src["name"])
+                      if items:
+                          all_items.extend(items[:8])
+                          got = True
                           break
-                  except Exception as e:
-                      errors.append(f'{src["name"]}: {url} -> {type(e).__name__}')
-              if got:
-                  for t, l, d in got[:5]:
-                      result.append({"source": src["name"], "title": t, "link": l, "date": d or ""})
+                  except Exception as ex:
+                      print("FAIL", src["name"], feed, ex)
+              if not got:
+                  print("SOURCE EMPTY:", src["name"])
 
-          result.sort(key=lambda x: x["date"], reverse=True)
-          result = result[:20]
+          # убираем дубликаты по заголовку, свежие сверху
+          seen = set()
+          unique = []
+          for it in all_items:
+              key = (it["title"] or "").lower()
+              if key in seen:
+                  continue
+              seen.add(key)
+              unique.append(it)
+          unique.sort(key=lambda x: x["date"], reverse=True)
 
-          data = {"updated": datetime.now(timezone.utc).isoformat(), "items": result}
-          if errors:
-              data["errors"] = errors[:10]
+          payload = unique[:12]
           with open("news.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, ensure_ascii=False, indent=1)
-          print(f"Собрано новостей: {len(result)}")
-          if errors:
-              print("Недоступные адреса:", *errors, sep="\n  ")
-          EOF
+              json.dump(payload, f, ensure_ascii=False, indent=2)
+          print("WRITTEN", len(payload), "items")
+          PYEOF
 
-      - name: Коммит news.json
+      - name: Записать news.json в репозиторий
         run: |
-          git config user.name "news-bot"
-          git config user.email "actions@github.com"
-          git add news.json
-          git diff --cached --quiet || git commit -m "news: обновление $(date -u +%Y-%m-%dT%H:%M)"
-          git push
+          if [ -f news.json ]; then
+            git config user.name "news-bot"
+            git config user.email "actions@github.com"
+            git add news.json
+            git diff --cached --quiet || git commit -m "Обновление новостей $(date -u +'%Y-%m-%d %H:%M')"
+            git push
+          else
+            echo "::error::news.json не создан — все источники недоступны"
+            exit 1
+          fi
