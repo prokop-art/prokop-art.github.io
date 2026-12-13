@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-13T08:17:05.525166+00:00",
+ "updated": "2026-12-13T08:23:29.888169+00:00",
  "items": [
+  {
+   "source": "Порт Амур",
+   "title": "В Благовещенске открыли тюбинговую горку",
+   "link": "https://portamur.ru/news/detail/v-blagoveschenske-otkryili-tyubingovuyu-gorku//",
+   "date": "2026-12-13T08:19:00+00:00"
+  },
   {
    "source": "Порт Амур",
    "title": "В Приамурье на дорогах установили новые шериф-балки, имитирующие проблесковые маячки ДПС",
@@ -54,16 +60,10 @@
    "title": "Морозы немного отступят: в Приамурье — до -38°",
    "link": "https://portamur.ru/news/detail/morozyi-nemnogo-otstupyat-v-priamure-do//",
    "date": "2026-12-13T03:52:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "В Приамурье капитально отремонтировали 235 многоквартирных домов",
-   "link": "https://portamur.ru/news/detail/v-priamure-kapitalno-otremontirovali-mnogokvartirnyih-domov//",
-   "date": "2026-12-13T03:33:00+00:00"
   }
  ],
  "errors": [
-  "Свободный: https://svobodniy.bezformata.com/rss.xml -> пустая лента",
-  "Амурская область: https://blagoveshensk.bezformata.com/rss.xml -> пустая лента"
+  "Свободный: https://svobodniy.bezformata.com/rss.xml -> HTTPError",
+  "Амурская область: https://blagoveshensk.bezformata.com/rss.xml -> HTTPError"
  ]
 }
