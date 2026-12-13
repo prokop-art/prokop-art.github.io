@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T08:28:41.216900+00:00",
+ "updated": "2026-12-13T08:37:08.675425+00:00",
  "items": [
   {
    "source": "Порт Амур",
@@ -120,10 +120,69 @@
    "title": "Новая газовая котельная в Благовещенске почти готова",
    "link": "https://portamur.ru/news/detail/novaya-gazovaya-kotelnaya-v-blagoveschenske-pochti-gotova//",
    "date": "2026-12-13T02:16:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "В Белогорске из социального учреждения ушли двое детей",
+   "link": "https://portamur.ru/news/detail/v-belogorske-iz-sotsialnogo-uchrejdeniya-ushli-dvoe-detey//",
+   "date": "2026-12-13T01:43:00+00:00"
+  },
+  {
+   "source": "Свободный",
+   "title": "Праздник для всех: в Свободном торжественно открыли ледовый городок (ФОТО)",
+   "link": "https://asn24.ru/news/society/prazdnik-dlya-vsekh-v-svobodnom-torzhestvenno-otkryli-ledovyy-gorodok-foto-13-12-2026/",
+   "date": "2026-12-13T01:30:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Новую газовую котельную в Благовещенске достроят до конца года (ФОТО)",
+   "link": "https://asn24.ru/news/society/novuyu-gazovuyu-kotelnuyu-v-blagoveshchenske-dostroyat-do-kontsa-goda-foto-13-12-2026/",
+   "date": "2026-12-13T00:45:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "«Барышня, соедините!»: 130 лет назад в Благовещенске заработала первая городская телефонная станция (ФОТО)",
+   "link": "https://asn24.ru/news/society/baryshnya-soedinite-130-let-nazad-v-blagoveshchenske-zarabotala-pervaya-gorodskaya-telefonnaya-stants-10-12-2026/",
+   "date": "2026-12-13T00:20:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Пазл выходного дня на АСН24",
+   "link": "https://asn24.ru/news/top/pazl-vykhodnogo-dnya-na-asn24-13-12-2026/",
+   "date": "2026-12-12T23:38:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Гороскоп на 13 декабря: Раки прислушиваются к внутреннему голосу, а Козероги обрастают связями",
+   "link": "https://asn24.ru/news/culture/goroskop-na-13-dekabrya-raki-prislushivayutsya-k-vnutrennemu-golosu-a-kozerogi-obrastayut-svyazyami-11-12-2026/",
+   "date": "2026-12-12T15:10:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Благовещенские «моржи» соревновались с пловцами Китая, Владивостока и Хабаровска (ФОТО)",
+   "link": "https://asn24.ru/news/sport/blagoveshchenskie-morzhi-sorevnovalis-s-plovtsami-kitaya-vladivostoka-i-khabarovska-foto-12-12-2026/",
+   "date": "2026-12-12T12:45:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Амурчане создали новые семьи в День Конституции — красивую дату 12.12.2026 (ФОТО)",
+   "link": "https://asn24.ru/news/society/amurchane-sozdali-novye-semi-v-den-konstitutsii-krasivuyu-datu-12-12-2026-foto-12-12-2026/",
+   "date": "2026-12-12T11:03:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "На Солнце зафиксировали вспышку, почти достигнувшую высшего класса (ВИДЕО)",
+   "link": "https://asn24.ru/news/priroda/na-solntse-zafiksirovali-vspyshku-pochti-dostignuvshuyu-vysshego-klassa-video-12-12-2026/",
+   "date": "2026-12-12T09:22:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "В Сковородинском округе железнодорожник жил у супруги, но обманывал работодателя, что снимает квартиру",
+   "link": "https://asn24.ru/news/crime/v-skovorodinskom-okruge-zheleznodorozhnik-zhil-u-suprugi-no-obmanyval-rabotodatelya-chto-snimaet-kva-12-12-2026/",
+   "date": "2026-12-12T08:01:00+00:00"
   }
  ],
  "errors": [
-  "Свободный: https://svobodniy.bezformata.com/rss.xml -> HTTP 403",
-  "Амурская область: https://blagoveshensk.bezformata.com/rss.xml -> HTTP 403"
+  "Свободный: https://www.gzt-sv.ru/news/ -> HTTP 403"
  ]
 }
