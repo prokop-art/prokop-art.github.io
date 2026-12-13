@@ -31,30 +31,33 @@ jobs:
               "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
           }
 
-          def q(s):
-              return urllib.parse.quote_plus(s, encoding="utf-8")
-
-          # Живая прямая лента + материалы остальных сайтов через Google Новостей
           SOURCES = [
               ("Порт Амур", [
                   "https://portamur.ru/news/rss.php",
-                  "https://www.portamur.ru/news/rss.php",
+                  "https://portamur.ru.bezformata.com/listfull.rss",
               ]),
               ("Амур.инфо", [
-                  "https://news.google.com/rss/search?q=" + q("site:amur.info") + "&hl=ru&gl=RU&ceid=RU:ru",
+                  "https://amur.info.bezformata.com/listfull.rss",
               ]),
               ("Амурская правда", [
-                  "https://news.google.com/rss/search?q=" + q("site:ampravda.ru") + "&hl=ru&gl=RU&ceid=RU:ru",
+                  "https://ampravda.ru.bezformata.com/listfull.rss",
               ]),
               ("Зейские огни (Свободный)", [
-                  "https://news.google.com/rss/search?q=" + q("site:gzt-sv.ru") + "&hl=ru&gl=RU&ceid=RU:ru",
+                  "https://gzt-sv.ru.bezformata.com/listfull.rss",
               ]),
-              ("Сводка региона", [
-                  "https://news.google.com/rss/search?q=" + q('"Свободный" Амурская область') + "&hl=ru&gl=RU&ceid=RU:ru",
+              ("Свободный", [
+                  "https://svobodny.bezformata.com/listfull.rss",
               ]),
-              ("Сводка по области", [
-                  "https://news.google.com/rss/search?q=" + q("Амурская область") + "&hl=ru&gl=RU&ceid=RU:ru",
+              ("Амурская область", [
+                  "https://amuroblast.bezformata.com/listfull.rss",
               ]),
+          ]
+
+          # Хвосты « - Название источника» срезаем только по известным именам,
+          # чтобы не обрезать настоящие заголовки вроде «...до -38°»
+          KNOWN_TAILS = [
+              "Порт Амур", "Амур.инфо", "Амурская правда", "Зейские огни",
+              "Безформата", "Свободный", "Амурская область",
           ]
 
           def fetch(url):
@@ -108,12 +111,12 @@ jobs:
                           items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
               return items
 
-          def clean_title(t, is_google):
-              # Хвост "- Источник" срезаем только у новостей Google:
-              # у прямых лент дефис бывает частью заголовка ("до -38°")
-              if is_google:
-                  t = re.sub(r"\s*-\s*[^-]{3,40}$", "", t).strip()
-              return t or None
+          def clean_title(t, source):
+              for name in KNOWN_TAILS:
+                  suffix = " - " + name
+                  if t.endswith(suffix):
+                      return t[: -len(suffix)].strip()
+              return t
 
           def try_fetch(url, attempts=2):
               last = None
@@ -123,32 +126,30 @@ jobs:
                   except Exception as e:
                       last = e
                       if i < attempts - 1:
-                          time.sleep(4)
+                          time.sleep(3)
               raise last
 
           def main():
               all_items, errors, seen = [], [], set()
               for name, urls in SOURCES:
+                  ok = False
                   for u in urls:
                       try:
-                          raw = try_fetch(u)
-                          items = parse_feed(raw)
+                          items = parse_feed(try_fetch(u))
                           if not items:
                               errors.append(f"{name}: {u} -> пустая лента")
                               continue
-                          is_google = "news.google.com" in u
                           for t, l, d in items[:5]:
                               if l in seen:
                                   continue
                               seen.add(l)
-                              ct = clean_title(t, is_google) or t
-                              all_items.append({"source": name, "title": ct, "link": l, "date": d})
+                              all_items.append({"source": name, "title": clean_title(t, name), "link": l, "date": d})
+                          ok = True
                           break
                       except Exception as e:
                           errors.append(f"{name}: {u} -> {type(e).__name__}")
-                  # пауза между источниками: не дразнить серверы,
-                  # иначе Google Новостей отвечает отказом
-                  time.sleep(2)
+                  if ok:
+                      time.sleep(2)
               all_items.sort(key=lambda x: x["date"] or "", reverse=True)
               out = {
                   "updated": datetime.now(timezone.utc).isoformat(),
