@@ -34,30 +34,18 @@ jobs:
           SOURCES = [
               ("Порт Амур", [
                   "https://portamur.ru/news/rss.php",
-                  "https://portamur.ru.bezformata.com/listfull.rss",
-              ]),
-              ("Амур.инфо", [
-                  "https://amur.info.bezformata.com/listfull.rss",
-              ]),
-              ("Амурская правда", [
-                  "https://ampravda.ru.bezformata.com/listfull.rss",
-              ]),
-              ("Зейские огни (Свободный)", [
-                  "https://gzt-sv.ru.bezformata.com/listfull.rss",
               ]),
               ("Свободный", [
-                  "https://svobodny.bezformata.com/listfull.rss",
+                  "https://svobodniy.bezformata.com/rss.xml",
               ]),
               ("Амурская область", [
-                  "https://amuroblast.bezformata.com/listfull.rss",
+                  "https://blagoveshensk.bezformata.com/rss.xml",
               ]),
           ]
 
-          # Хвосты « - Название источника» срезаем только по известным именам,
-          # чтобы не обрезать настоящие заголовки вроде «...до -38°»
           KNOWN_TAILS = [
               "Порт Амур", "Амур.инфо", "Амурская правда", "Зейские огни",
-              "Безформата", "Свободный", "Амурская область",
+              "БезФормата", "Свободный", "Амурская область",
           ]
 
           def fetch(url):
@@ -111,7 +99,7 @@ jobs:
                           items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
               return items
 
-          def clean_title(t, source):
+          def clean_title(t):
               for name in KNOWN_TAILS:
                   suffix = " - " + name
                   if t.endswith(suffix):
@@ -139,11 +127,11 @@ jobs:
                           if not items:
                               errors.append(f"{name}: {u} -> пустая лента")
                               continue
-                          for t, l, d in items[:5]:
+                          for t, l, d in items[:10]:
                               if l in seen:
                                   continue
                               seen.add(l)
-                              all_items.append({"source": name, "title": clean_title(t, name), "link": l, "date": d})
+                              all_items.append({"source": name, "title": clean_title(t), "link": l, "date": d})
                           ok = True
                           break
                       except Exception as e:
