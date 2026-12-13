@@ -489,4 +489,105 @@ async function loadNews(manual){
 loadNews(false);
 setInterval(()=>loadNews(false),10*60*1000);
 </script>
+
+<style>
+/* ===== НОВОГОДНЕЕ УКРАШЕНИЕ (активно до 15.01.2027) ===== */
+body.xmas-on header{top:34px}
+#xmas-garland{position:fixed;top:0;left:0;right:0;height:40px;z-index:950;pointer-events:none}
+#xmas-garland svg{width:100%;height:40px;display:block}
+.xmas-light{animation:xmasTwinkle var(--tw,2.4s) ease-in-out infinite;filter:drop-shadow(0 0 4px currentColor)}
+@keyframes xmasTwinkle{0%,100%{opacity:1}50%{opacity:.3}}
+.xmas-ball{position:absolute;top:15px;width:20px;height:20px;border-radius:50%;transform-origin:top center;animation:xmasSway 4.6s ease-in-out infinite;box-shadow:inset -4px -5px 8px rgba(0,0,0,.3),0 3px 8px rgba(0,0,0,.25)}
+.xmas-ball::before{content:'';position:absolute;top:-13px;left:50%;width:1.5px;height:13px;background:#8a7a55;transform:translateX(-50%)}
+.xmas-ball::after{content:'';position:absolute;top:4px;left:4px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55)}
+@keyframes xmasSway{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+#xmas-snow{position:fixed;inset:0;z-index:940;pointer-events:none;overflow:hidden}
+.xmas-flake{position:absolute;top:-4vh;animation:xmasFall var(--fd,14s) linear infinite;animation-delay:var(--fdel,0s)}
+.xmas-flake span{display:block;color:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.85));animation:xmasSwayFlake var(--fs,3s) ease-in-out infinite alternate}
+@keyframes xmasFall{to{transform:translateY(108vh)}}
+@keyframes xmasSwayFlake{from{transform:translateX(-13px)}to{transform:translateX(13px)}}
+#xmas-drift{position:fixed;left:0;right:0;bottom:0;height:70px;z-index:840;pointer-events:none}
+.xmas-drift-layer{position:absolute;bottom:-46px;background:#FFFEF7;border-radius:48% 52% 0 0/74% 84% 0 0;box-shadow:0 -3px 14px rgba(150,140,120,.3);transform-origin:bottom center;transform:scaleY(.22);animation:xmasGrow 75s ease-out forwards}
+@keyframes xmasGrow{to{transform:scaleY(1)}}
+#xmas-tree{position:fixed;left:12px;bottom:8px;width:92px;height:136px;z-index:845;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(30,23,18,.3));animation:xmasTreeIn 1.4s ease-out both}
+@keyframes xmasTreeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.xmas-tier{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.xmas-tier.t1{width:74px;height:44px;background:#1E5B34;bottom:48px;z-index:3}
+.xmas-tier.t2{width:58px;height:40px;background:#215F38;bottom:76px;z-index:2}
+.xmas-tier.t3{width:42px;height:36px;background:#256640;bottom:104px;z-index:1}
+.xmas-trunk{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:16px;height:20px;background:#6B4A2B;border-radius:3px 3px 0 0}
+.xmas-deco{position:absolute;width:8px;height:8px;border-radius:50%;box-shadow:inset -2px -2px 3px rgba(0,0,0,.3)}
+.xmas-star{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:26px;height:26px;color:#FFD24A;animation:xmasStar 1.6s ease-in-out infinite;filter:drop-shadow(0 0 8px #FFD24A)}
+@keyframes xmasStar{0%,100%{opacity:1;filter:drop-shadow(0 0 8px #FFD24A)}50%{opacity:.45;filter:drop-shadow(0 0 20px #FFE58A)}}
+@media (prefers-reduced-motion:reduce){
+  .xmas-flake{animation:none;top:12vh;opacity:.45}
+  .xmas-flake span,.xmas-light,.xmas-ball,.xmas-star{animation:none}
+  .xmas-drift-layer{transform:scaleY(1);animation:none}
+}
+</style>
+<script>
+(function(){
+  try{
+    var now=new Date();
+    if(now>=new Date(2027,0,16,0,0,0))return; /* после 15.01.2027 украшение полностью исчезает */
+    document.body.classList.add('xmas-on');
+    var W=Math.max(320,window.innerWidth);
+    /* ГИРЛЯНДА */
+    var g=document.createElement('div');g.id='xmas-garland';
+    g.innerHTML='<svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path id="xmas-wire" d="M0,10 C480,46 960,46 1440,10" fill="none" stroke="#2E5B3A" stroke-width="3"/></svg>';
+    document.body.appendChild(g);
+    var svg=g.querySelector('svg'),path=svg.querySelector('#xmas-wire');
+    var cols=['#FFD24A','#E0483F','#2FA36B','#FFD24A','#E0483F'];
+    var N=Math.round(W/85),L=path.getTotalLength();
+    for(var i=0;i<N;i++){
+      var p=path.getPointAtLength(L*(i+.5)/N);
+      var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx',p.x);c.setAttribute('cy',Math.min(p.y+5,36));c.setAttribute('r',4.4);
+      c.setAttribute('fill',cols[i%cols.length]);c.setAttribute('class','xmas-light');
+      c.style.setProperty('--tw',(1.8+Math.random()*2.2).toFixed(2)+'s');
+      c.style.animationDelay=(-Math.random()*3).toFixed(2)+'s';
+      svg.appendChild(c);
+    }
+    [0.16,0.5,0.84].forEach(function(x,idx){
+      var b=document.createElement('div');b.className='xmas-ball';
+      b.style.left=(x*100)+'%';
+      b.style.background=['#C9A227','#B33A32','#2FA36B'][idx];
+      b.style.animationDelay=(idx*0.7)+'s';
+      g.appendChild(b);
+    });
+    /* СНЕЖИНКИ */
+    var sc=document.createElement('div');sc.id='xmas-snow';document.body.appendChild(sc);
+    var n=W<700?24:42;
+    for(var j=0;j<n;j++){
+      var f=document.createElement('div');f.className='xmas-flake';
+      f.style.left=(Math.random()*100).toFixed(2)+'%';
+      f.style.fontSize=(9+Math.random()*11).toFixed(1)+'px';
+      f.style.opacity=(0.4+Math.random()*0.5).toFixed(2);
+      f.style.setProperty('--fd',(9+Math.random()*13).toFixed(1)+'s');
+      f.style.setProperty('--fdel',(-Math.random()*20).toFixed(1)+'s');
+      f.innerHTML='<span style="--fs:'+(2.2+Math.random()*2.4).toFixed(1)+'s">&#10052;</span>';
+      sc.appendChild(f);
+    }
+    /* СУГРОБ */
+    var d=document.createElement('div');d.id='xmas-drift';document.body.appendChild(d);
+    [[0,86,'0%'],[1,68,'8%'],[2,94,'-4%']].forEach(function(a,idx){
+      var l=document.createElement('div');l.className='xmas-drift-layer';
+      l.style.left=a[2];l.style.height=a[1]+'px';
+      l.style.animationDelay=(idx*6)+'s';
+      d.appendChild(l);
+    });
+    /* ЁЛКА СО ЗВЕЗДОЙ */
+    var t=document.createElement('div');t.id='xmas-tree';
+    t.innerHTML='<div class="xmas-tier t1"></div><div class="xmas-tier t2"></div><div class="xmas-tier t3"></div>'+
+      '<div class="xmas-trunk"></div>'+
+      '<div class="xmas-deco" style="background:#C9A227;left:30%;bottom:60px"></div>'+
+      '<div class="xmas-deco" style="background:#B33A32;left:58%;bottom:88px"></div>'+
+      '<div class="xmas-deco" style="background:#C9A227;left:52%;bottom:44px"></div>'+
+      '<div class="xmas-deco" style="background:#E0483F;left:26%;bottom:112px"></div>'+
+      '<svg class="xmas-star" viewBox="0 0 24 24"><path fill="#FFD24A" d="M12 1l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.3 5.9 19.6l1.4-6.8L2.2 8.1l6.9-.8z"/></svg>';
+    document.body.appendChild(t);
+    if(W<700){t.style.transform='scale(.78)';t.style.transformOrigin='left bottom';}
+  }catch(e){}
+})();
+</script>
 </body></html>
