@@ -31,15 +31,14 @@ jobs:
           }
           SOURCES = [
               ("Свободный", [
-                  "https://svobodniy.bezformata.com/rss.xml",
-                  "https://asn24.ru/news/rss.php",
+                  ("html", "https://www.gzt-sv.ru/news/"),
+                  ("rss", "https://asn24.ru/news/rss.php"),
               ]),
               ("Амурская область", [
-                  "https://blagoveshensk.bezformata.com/rss.xml",
-                  "https://asn24.ru/news/rss.php",
+                  ("rss", "https://asn24.ru/news/rss.php"),
               ]),
               ("Порт Амур", [
-                  "https://portamur.ru/news/rss.php",
+                  ("rss", "https://portamur.ru/news/rss.php"),
               ]),
           ]
           KNOWN_TAILS = [
@@ -95,6 +94,26 @@ jobs:
                       if t and le:
                           items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
               return items
+          HTML_RE = re.compile(r'href="(/news/\d+[^"]*)"[^>]*>([^<]{10,300})</a>')
+          def parse_html(raw, base_url):
+              for enc in ("utf-8", "cp1251"):
+                  try:
+                      text = raw.decode(enc)
+                  except Exception:
+                      continue
+                  found = HTML_RE.findall(text)
+                  if found:
+                      break
+              else:
+                  found = HTML_RE.findall(raw.decode("utf-8", errors="ignore"))
+              items = []
+              for href, t in found:
+                  t = html.unescape(t).strip()
+                  if not t:
+                      continue
+                  link = urllib.parse.urljoin(base_url, href)
+                  items.append((t, link, ""))
+              return items
           def clean_title(t):
               for name in KNOWN_TAILS:
                   suffix = " - " + name
@@ -113,11 +132,12 @@ jobs:
               raise last
           def main():
               all_items, errors, seen = [], [], set()
-              for name, urls in SOURCES:
+              for name, feeds in SOURCES:
                   ok = False
-                  for u in urls:
+                  for kind, u in feeds:
                       try:
-                          items = parse_feed(try_fetch(u))
+                          raw = try_fetch(u)
+                          items = parse_html(raw, u) if kind == "html" else parse_feed(raw)
                           if not items:
                               errors.append(f"{name}: {u} -> пустая лента")
                               continue
@@ -142,7 +162,7 @@ jobs:
               all_items.sort(key=lambda x: x["date"] or "", reverse=True)
               out = {
                   "updated": datetime.now(timezone.utc).isoformat(),
-                  "items": all_items[:20],
+                  "items": all_items[:30],
                   "errors": errors,
               }
               with open("news.json", "w", encoding="utf-8") as f:
