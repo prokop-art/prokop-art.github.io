@@ -31,8 +31,7 @@ jobs:
           }
           SOURCES = [
               ("Свободный", [
-                  ("html", "https://www.gzt-sv.ru/news/"),
-                  ("reader", "https://r.jina.ai/https://www.gzt-sv.ru/news/"),
+                  ("amur", "https://amur.info/tag/svobodnyj/"),
                   ("rss", "https://asn24.ru/news/rss.php"),
               ]),
               ("Амурская область", [
@@ -47,6 +46,11 @@ jobs:
               "БезФормата", "Свободный", "Амурская область",
               "АСН24", "АСН24.РУ", "Asn24.Ru",
           ]
+          RU_MONTHS = {
+              "января": 1, "февраля": 2, "марта": 3, "апреля": 4, "мая": 5,
+              "июня": 6, "июля": 7, "августа": 8, "сентября": 9,
+              "октября": 10, "ноября": 11, "декабря": 12,
+          }
           def fetch(url):
               req = urllib.request.Request(url, headers=HEADERS)
               with urllib.request.urlopen(req, timeout=60) as r:
@@ -95,38 +99,36 @@ jobs:
                       if t and le:
                           items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
               return items
-          HTML_RE = re.compile(r'href="(/news/\d+[^"]*)"[^>]*>([^<]{10,300})</a>')
-          def parse_html(raw, base_url):
-              for enc in ("utf-8", "cp1251"):
-                  try:
-                      text = raw.decode(enc)
-                  except Exception:
-                      continue
-                  found = HTML_RE.findall(text)
-                  if found:
-                      break
-              else:
-                  found = HTML_RE.findall(raw.decode("utf-8", errors="ignore"))
-              items = []
-              for href, t in found:
-                  t = html.unescape(t).strip()
-                  if not t:
-                      continue
-                  link = urllib.parse.urljoin(base_url, href)
-                  items.append((t, link, ""))
-              return items
-          MD_RE = re.compile(r'\[([^\]]{10,300})\]\((https?://[^)]*gzt-sv\.ru[^)]*)\)')
-          def parse_reader(raw, base_url):
+          STOP_TITLES = ("cookie", "©", "контакты", "правила использования",
+                         "связаться", "все материалы", "размещение рекламы")
+          SKIP_HREF = ("/tag/", "/category/", "/categories/", "mailto:", "#",
+                       "t.me", "vk.", "youtube", "ok.ru", "javascript", "whatsapp")
+          A_RE = re.compile(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>([^<]{20,400})</a>')
+          def parse_amur(raw, base_url):
               text = raw.decode("utf-8", errors="ignore")
               items = []
-              for t, l in MD_RE.findall(text):
+              for href, t in A_RE.findall(text):
                   t = html.unescape(t).strip()
-                  if not t or "/news/" not in l:
+                  low = t.lower()
+                  if not t or any(w in low for w in STOP_TITLES):
                       continue
-                  if not re.search(r"/news/\d", l):
+                  if any(w in href.lower() for w in SKIP_HREF):
                       continue
-                  items.append((t, l, ""))
-              return items
+                  t = re.sub(r"\s+\d{3,6}$", "", t)
+                  if len(t) < 20:
+                      continue
+                  link = urllib.parse.urljoin(base_url, href)
+                  if "amur.info" not in link:
+                      continue
+                  if link.rstrip("/") in ("https://amur.info", "http://amur.info"):
+                      continue
+                  items.append((t, link, ""))
+              uniq, seen = [], set()
+              for t, l, d in items:
+                  if l not in seen:
+                      seen.add(l)
+                      uniq.append((t, l, d))
+              return uniq
           def clean_title(t):
               for name in KNOWN_TAILS:
                   suffix = " - " + name
@@ -150,10 +152,8 @@ jobs:
                   for kind, u in feeds:
                       try:
                           raw = try_fetch(u)
-                          if kind == "html":
-                              items = parse_html(raw, u)
-                          elif kind == "reader":
-                              items = parse_reader(raw, u)
+                          if kind == "amur":
+                              items = parse_amur(raw, u)
                           else:
                               items = parse_feed(raw)
                           if not items:
