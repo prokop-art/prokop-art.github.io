@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-13T23:04:11.183588+00:00",
+ "updated": "2026-12-13T23:12:39.868478+00:00",
  "items": [
+  {
+   "source": "Порт Амур",
+   "title": "В Приамурье расследовали смерть монтажника",
+   "link": "https://portamur.ru/news/detail/v-priamure-rassledovali-smert-montajnika//",
+   "date": "2026-12-13T23:09:00+00:00"
+  },
   {
    "source": "Порт Амур",
    "title": "Глава СК взял на контроль ситуацию сироты из Приамурья",
@@ -122,12 +128,6 @@
    "date": "2026-12-13T04:02:00+00:00"
   },
   {
-   "source": "Порт Амур",
-   "title": "Морозы немного отступят: в Приамурье — до -38°",
-   "link": "https://portamur.ru/news/detail/morozyi-nemnogo-otstupyat-v-priamure-do//",
-   "date": "2026-12-13T03:52:00+00:00"
-  },
-  {
    "source": "Амурская область",
    "title": "В благовещенском СК «Юность» расширили бесплатные группы для детей, которые учатся кататься на коньках (ФОТО)",
    "link": "https://asn24.ru/news/sport/v-blagoveshchenskom-sk-yunost-rasshirili-besplatnye-gruppy-dlya-detey-kotorye-uchatsya-katatsya-na-k-13-12-2026/",
@@ -146,7 +146,7 @@
    "date": "2026-12-13T02:20:00+00:00"
   },
   {
-   "source": "Свободный",
+   "source": "Амурская область",
    "title": "Праздник для всех: в Свободном торжественно открыли ледовый городок (ФОТО)",
    "link": "https://asn24.ru/news/society/prazdnik-dlya-vsekh-v-svobodnom-torzhestvenno-otkryli-ledovyy-gorodok-foto-13-12-2026/",
    "date": "2026-12-13T01:30:00+00:00"
@@ -182,8 +182,5 @@
    "date": "2026-12-12T12:45:00+00:00"
   }
  ],
- "errors": [
-  "Свободный: https://www.gzt-sv.ru/news/ -> HTTP 403",
-  "Свободный: https://r.jina.ai/https://www.gzt-sv.ru/news/ -> HTTP 401"
- ]
+ "errors": []
 }
