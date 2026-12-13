@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-13T07:06:12.346990+00:00",
+ "updated": "2026-12-13T08:11:08.942648+00:00",
  "items": [
+  {
+   "source": "Порт Амур",
+   "title": "В Приамурье на дорогах установили новые шериф-балки, имитирующие проблесковые маячки ДПС",
+   "link": "https://portamur.ru/news/detail/v-priamure-na-dorogah-ustanovili-novyie-sherif-balki-imitiruyuschie-probleskovyie-mayachki-dps//",
+   "date": "2026-12-13T07:42:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Волонтеры и полицейские нашли в Белогорске двух пропавших мальчиков",
+   "link": "https://portamur.ru/news/detail/volonteryi-i-politseyskie-nashli-v-belogorske-dvuh-propavshih-malchikov//",
+   "date": "2026-12-13T07:11:00+00:00"
+  },
   {
    "source": "Порт Амур",
    "title": "В благовещенском спорткомплексе «Юность» детей бесплатно учат кататься на коньках",
@@ -33,28 +45,25 @@
   },
   {
    "source": "Порт Амур",
-   "title": "Больше тысячи новогодних событий пройдут в Благовещенске",
-   "link": "https://portamur.ru/news/",
-   "date": "2026-12-12T09:00:00+00:00"
+   "title": "Сорт сои «Беринг» подтвердил высокую урожайность в условиях Амурской области",
+   "link": "https://portamur.ru/news/detail/sort-soi-bering-podtverdil-vyisokuyu-urojaynost-v-usloviyah-amurskoy-oblasti//",
+   "date": "2026-12-13T04:02:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Морозы не оставляют Амурскую область — до -43°",
-   "link": "https://portamur.ru/news/",
-   "date": "2026-12-12T04:38:00+00:00"
+   "title": "Морозы немного отступят: в Приамурье — до -38°",
+   "link": "https://portamur.ru/news/detail/morozyi-nemnogo-otstupyat-v-priamure-do//",
+   "date": "2026-12-13T03:52:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Туристы из Китая приедут на фестиваль зимних видов спорта в Приамурье",
-   "link": "https://portamur.ru/news/",
-   "date": "2026-12-12T00:55:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Василий Орлов — о медицине в Уруше: «Ситуация действительно сложная»",
-   "link": "https://portamur.ru/news/",
-   "date": "2026-12-12T00:19:00+00:00"
+   "title": "В Приамурье капитально отремонтировали 235 многоквартирных домов",
+   "link": "https://portamur.ru/news/detail/v-priamure-kapitalno-otremontirovali-mnogokvartirnyih-domov//",
+   "date": "2026-12-13T03:33:00+00:00"
   }
  ],
- "errors": []
+ "errors": [
+  "Свободный: https://svobodniy.bezformata.com/rss.xml -> HTTPError",
+  "Амурская область: https://blagoveshensk.bezformata.com/rss.xml -> HTTPError"
+ ]
 }
