@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T06:52:49.304743+00:00",
+ "updated": "2026-12-13T07:06:12.346990+00:00",
  "items": [
   {
    "source": "Порт Амур",
@@ -30,13 +30,31 @@
    "title": "В Благовещенске на улицах начали продавать новогодние ели и сосны",
    "link": "https://portamur.ru/news/detail/v-blagoveschenske-na-ulitsah-nachali-prodavat-novogodnie-eli-i-sosnyi//",
    "date": "2026-12-13T04:48:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Больше тысячи новогодних событий пройдут в Благовещенске",
+   "link": "https://portamur.ru/news/",
+   "date": "2026-12-12T09:00:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Морозы не оставляют Амурскую область — до -43°",
+   "link": "https://portamur.ru/news/",
+   "date": "2026-12-12T04:38:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Туристы из Китая приедут на фестиваль зимних видов спорта в Приамурье",
+   "link": "https://portamur.ru/news/",
+   "date": "2026-12-12T00:55:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Василий Орлов — о медицине в Уруше: «Ситуация действительно сложная»",
+   "link": "https://portamur.ru/news/",
+   "date": "2026-12-12T00:19:00+00:00"
   }
  ],
- "errors": [
-  "Амур.инфо: https://amur.info.bezformata.com/listfull.rss -> URLError",
-  "Амурская правда: https://ampravda.ru.bezformata.com/listfull.rss -> URLError",
-  "Зейские огни (Свободный): https://gzt-sv.ru.bezformata.com/listfull.rss -> URLError",
-  "Свободный: https://svobodny.bezformata.com/listfull.rss -> URLError",
-  "Амурская область: https://amuroblast.bezformata.com/listfull.rss -> URLError"
- ]
+ "errors": []
 }
