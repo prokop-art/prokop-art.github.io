@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T08:11:08.942648+00:00",
+ "updated": "2026-12-13T08:17:05.525166+00:00",
  "items": [
   {
    "source": "Порт Амур",
@@ -63,7 +63,7 @@
   }
  ],
  "errors": [
-  "Свободный: https://svobodniy.bezformata.com/rss.xml -> HTTPError",
-  "Амурская область: https://blagoveshensk.bezformata.com/rss.xml -> HTTPError"
+  "Свободный: https://svobodniy.bezformata.com/rss.xml -> пустая лента",
+  "Амурская область: https://blagoveshensk.bezformata.com/rss.xml -> пустая лента"
  ]
 }
