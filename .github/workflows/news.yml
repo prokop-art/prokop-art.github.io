@@ -1,3 +1,4 @@
+
 name: Сбор новостей
 
 "on":
@@ -19,7 +20,7 @@ jobs:
       - name: Сбор лент
         shell: python
         run: |
-          import json, re, html
+          import json, re, html, time
           import urllib.request, urllib.parse
           from datetime import datetime, timezone
           from email.utils import parsedate_to_datetime
@@ -67,7 +68,7 @@ jobs:
 
           def fetch(url):
               req = urllib.request.Request(url, headers=HEADERS)
-              with urllib.request.urlopen(req, timeout=25) as r:
+              with urllib.request.urlopen(req, timeout=40) as r:
                   return r.read()
 
           def parse_date(s):
@@ -104,28 +105,39 @@ jobs:
                   if t and l:
                       items.append((html.unescape(t), l, parse_date(it.findtext("pubDate") or "")))
               if not items:
-                  ns2 = "{http://www.w3.org/2005/Atom}"
-                  for en in root.iter(ns2 + "entry"):
-                      t = (en.findtext(ns2 + "title") or "").strip()
+                  ns = "{http://www.w3.org/2005/Atom}"
+                  for en in root.iter(ns + "entry"):
+                      t = (en.findtext(ns + "title") or "").strip()
                       le = ""
-                      for lk in en.findall(ns2 + "link"):
+                      for lk in en.findall(ns + "link"):
                           le = lk.get("href") or ""
                           if le:
                               break
                       if t and le:
-                          items.append((html.unescape(t), le, parse_date(en.findtext(ns2 + "updated") or en.findtext(ns2 + "published") or "")))
+                          items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
               return items
 
           def clean_title(t):
               t = re.sub(r"\s*-\s*[^-]{3,40}$", "", t).strip()
               return t or None
 
+          def try_fetch(url, attempts=2):
+              last = None
+              for i in range(attempts):
+                  try:
+                      return fetch(url)
+                  except Exception as e:
+                      last = e
+                      if i < attempts - 1:
+                          time.sleep(3)
+              raise last
+
           def main():
               all_items, errors, seen = [], [], set()
               for name, urls in SOURCES:
                   for u in urls:
                       try:
-                          items = parse_feed(fetch(u))
+                          items = parse_feed(try_fetch(u))
                           if not items:
                               errors.append(f"{name}: {u} -> пустая лента")
                               continue
