@@ -31,8 +31,7 @@ jobs:
           }
           SOURCES = [
               ("Зейские огни", [
-                  ("vk", "https://vk.ru/gztsv"),
-                  ("vk", "https://m.vk.com/gztsv"),
+                  ("gzt", "https://www.gzt-sv.ru/"),
                   ("gnews", "https://news.google.com/rss/search?q=site%3Agzt-sv.ru&hl=ru&gl=RU&ceid=RU:ru"),
               ]),
               ("Свободный", [
@@ -50,7 +49,7 @@ jobs:
           KNOWN_TAILS = [
               "Порт Амур", "Амур.инфо", "Амурская правда", "Зейские огни",
               "БезФормата", "Свободный", "Амурская область",
-              "АСН24", "АСН24.РУ", "Asn24.Ru",
+              "АСН24", "АСН24.РУ", "Asn24.Ru", "Gzt-sv", "Gzt-SV", "GZT-SV",
           ]
           RU_MONTHS = {
               "января": 1, "февраля": 2, "марта": 3, "апреля": 4, "мая": 5,
@@ -115,96 +114,25 @@ jobs:
                   return True
               if re.search(r'\w+":"', t):
                   return True
+              if re.match(r'^тема[\s:]+', t, re.I):
+                  return True
               return False
-          def vk_date_before(text, pos):
-              dm = re.search(r'\b(\d{2})-(\d{2})-(\d{4})\b', text[max(0, pos-12000):pos])
-              if dm:
-                  dd, mo, yy = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
-                  if 2020 <= yy <= 2027 and 1 <= mo <= 12 and 1 <= dd <= 31:
-                      return datetime(yy, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
-              return ""
-          def parse_vk(raw, base_url):
-              text = raw.decode("utf-8", errors="ignore")
-              items, seen = [], set()
-              # Способ 1: ссылки в href
-              for m in re.finditer(r'href="([^"]+)"', text):
-                  h = m.group(1)
-                  target = ""
-                  if "away.php" in h:
-                      mm = re.search(r'to=([^&"]+)', h)
-                      if mm:
-                          target = urllib.parse.unquote(mm.group(1))
-                  else:
-                      target = h
-                  if "gzt-sv.ru/news/" not in target:
-                      continue
-                  d = vk_date_before(text, m.start())
-                  window = text[max(0, m.start()-12000):m.start()+3000]
-                  block = None
-                  for bm in re.finditer(r'wall_post_text[^>]*>(.*?)</div>', window, re.S):
-                      if bm.start() <= m.start() <= bm.end():
-                          block = bm.group(1)
-                          break
-                  if block is None:
-                      blocks = re.findall(r'wall_post_text[^>]*>(.*?)</div>', window, re.S)
-                      if blocks:
-                          block = blocks[-1]
-                  title = ""
-                  if block:
-                      t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', block))).strip()
-                      cut = t[:140]
-                      title = cut[:cut.rfind(" ")] if len(t) > 140 and " " in cut else cut
-                  if not title:
-                      cand = re.findall(r'>([^<>]{30,300})<', window)
-                      if cand:
-                          title = html.unescape(cand[-1]).strip()[:140]
-                  if not title or is_junk_title(title) or "gzt-sv" in title.lower():
-                      continue
-                  if target not in seen:
-                      seen.add(target)
-                      items.append((title, target, d))
-              # Способ 2: разбор текста по блокам «Gzt-sv - Новости Амурской области»
-              if len(items) < 3:
-                  items2, seen2 = [], set()
-                  parts = re.split(r'Gzt-sv - Новости Амурской области', text)
-                  for part in parts[1:]:
-                      flat = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', part))).strip()
-                      flat = re.sub(r'^Действия\s*', '', flat)
-                      if len(flat) < 30:
-                          continue
-                      lm = re.search(r'gzt-sv\.ru/news/(\d+)', flat)
-                      if not lm:
-                          continue
-                      link = "https://www.gzt-sv.ru/news/" + lm.group(1)
-                      if link in seen2:
-                          continue
-                      d = ""
-                      dm = re.search(r'\b(\d{2})-(\d{2})-(\d{4})\b', flat)
-                      if dm:
-                          dd, mo, yy = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
-                          if 2020 <= yy <= 2027 and 1 <= mo <= 12 and 1 <= dd <= 31:
-                              d = datetime(yy, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
-                      cut = flat[:140]
-                      title = cut[:cut.rfind(" ")] if len(flat) > 140 and " " in cut else cut
-                      title = re.sub(r'\s*www\.gzt-sv\.ru.*$', '', title).strip()
-                      for tail in (" Отправить реакцию", " Отправить"):
-                          if title.endswith(tail):
-                              title = title[:-len(tail)].strip()
-                      if len(title) >= 15 and not is_junk_title(title) and title not in seen2:
-                          seen2.add(link)
-                          items2.append((title, link, d))
-                  if len(items2) > len(items):
-                      items = items2
-              print(f"vk: items={len(items)}")
-              return items
           STOP_TITLES = ("cookie", "©", "контакты", "правила использования",
-                         "связаться", "все материалы", "размещение рекламы")
+                         "связаться", "все материалы", "размещение рекламы",
+                         "популярное сегодня", "актуально", "лента новостей")
           SKIP_HREF = ("/tag/", "/category/", "/categories/", "mailto:", "#",
-                       "t.me", "vk.", "youtube", "ok.ru", "javascript", "whatsapp")
+                       "t.me", "vk.", "youtube", "ok.ru", "javascript", "whatsapp",
+                       "/rss", "/feed")
           A_RE = re.compile(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>([^<]{20,400})</a>')
           RU_DATE_RE = re.compile(r'(\d{1,2})\s*(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s*(\d{4})')
           NUM_DATE_RE = re.compile(r'(\d{1,2})\.(\d{1,2})\.(\d{4})')
+          ISO_DATE_RE = re.compile(r'(\d{4})-(\d{2})-(\d{2})')
           def date_from_segment(seg):
+              m = ISO_DATE_RE.search(seg)
+              if m:
+                  y, mo, dd = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                  if 2020 <= y <= 2027:
+                      return datetime(y, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
               m = RU_DATE_RE.search(seg)
               if m:
                   mo = RU_MONTHS.get(m.group(2).lower())
@@ -214,9 +142,9 @@ jobs:
               if m:
                   return datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)), 12, 0, tzinfo=LOCAL_TZ).isoformat()
               return ""
-          def parse_amur(raw, base_url):
+          def parse_links_page(raw, base_url, domain):
               text = raw.decode("utf-8", errors="ignore")
-              items = []
+              items, seen_local = [], set()
               for m in A_RE.finditer(text):
                   href, t = m.group(1), m.group(2)
                   t = html.unescape(t).strip()
@@ -225,22 +153,25 @@ jobs:
                       continue
                   if any(w in href.lower() for w in SKIP_HREF):
                       continue
-                  t = re.sub(r"\s+\d{3,6}$", "", t)
-                  if len(t) < 20:
+                  if is_junk_title(t):
+                      continue
+                  if domain == "gzt-sv.ru" and not re.search(r'/news/\d+', href):
                       continue
                   link = urllib.parse.urljoin(base_url, href)
-                  if "amur.info" not in link:
+                  if domain not in link:
                       continue
-                  if link.rstrip("/") in ("https://amur.info", "http://amur.info"):
+                  if link.rstrip("/") in (base_url.rstrip("/"),):
                       continue
+                  if link in seen_local:
+                      continue
+                  seen_local.add(link)
                   d = date_from_segment(text[m.end():m.end() + 250])
                   items.append((t, link, d))
-              uniq, seen_local = [], set()
-              for t, l, d in items:
-                  if l not in seen_local:
-                      seen_local.add(l)
-                      uniq.append((t, l, d))
-              return uniq
+              return items
+          def parse_amur(raw, base_url):
+              return parse_links_page(raw, base_url, "amur.info")
+          def parse_gzt(raw, base_url):
+              return parse_links_page(raw, base_url, "gzt-sv.ru")
           def clean_title(t):
               for name in KNOWN_TAILS:
                   suffix = " - " + name
@@ -265,10 +196,12 @@ jobs:
                   for kind, u in feeds:
                       try:
                           raw = try_fetch(u)
-                          if kind == "vk":
-                              items = parse_vk(raw, u)
-                          elif kind == "amur":
+                          if kind == "amur":
                               items = parse_amur(raw, u)
+                          elif kind == "gzt":
+                              items = parse_gzt(raw, u)
+                          elif kind == "gnews":
+                              items = [(t, l, d) for t, l, d in parse_feed(raw) if not is_junk_title(t)]
                           else:
                               items = parse_feed(raw)
                           if not items:
@@ -276,13 +209,14 @@ jobs:
                               continue
                           added = 0
                           for t, l, d in items[:40]:
-                              if name == "Свободный" and "asn24.ru" in l and "свободн" not in t.lower():
-                                  continue
-                              if l in seen:
-                                  continue
-                              seen.add(l)
-                              per_source[name].append({"source": name, "title": clean_title(t), "link": l, "date": d})
-                              added += 1
+                              if not is_junk_title(t):
+                                  if name == "Свободный" and "asn24.ru" in l and "свободн" not in t.lower():
+                                      continue
+                                  if l in seen:
+                                      continue
+                                  seen.add(l)
+                                  per_source[name].append({"source": name, "title": clean_title(t), "link": l, "date": d})
+                                  added += 1
                           if added:
                               ok = True
                               break
