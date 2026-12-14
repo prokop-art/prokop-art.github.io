@@ -19,7 +19,7 @@ jobs:
       - name: Сбор лент
         shell: python
         run: |
-          import json, re, html, time
+          import json, re, html, time, base64
           import urllib.request, urllib.parse, urllib.error
           from datetime import datetime, timezone, timedelta
           from email.utils import parsedate_to_datetime
@@ -186,6 +186,54 @@ jobs:
                   if t.endswith(suffix):
                       return t[: -len(suffix)].strip()
               return t
+          def resolve_gnews_url(url):
+              if "news.google.com/rss/articles/" not in url:
+                  return url
+              aid = url.split("/articles/")[1].split("?")[0]
+              try:
+                  pad = aid + "=" * (-len(aid) % 4)
+                  raw = base64.urlsafe_b64decode(pad)
+                  m = re.search(rb"https?://[^\xd2\x00]+", raw)
+                  if m:
+                      real = m.group(0).decode("utf-8", "ignore")
+                      if real.startswith("http"):
+                          return real
+              except Exception:
+                  pass
+              try:
+                  preq = urllib.request.Request(
+                      "https://news.google.com/articles/" + urllib.parse.quote(aid),
+                      headers=HEADERS)
+                  page = urllib.request.urlopen(preq, timeout=30).read().decode("utf-8", "ignore")
+                  sg = re.search(r'data-n-a-sg="([^"]*)"', page)
+                  ts = re.search(r'data-n-a-ts="([^"]*)"', page)
+                  if not (sg and ts):
+                      return url
+                  inner = ('["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,180,null,null,null,null,null,0,null,null,[1608992183,723341000]],"en-US","US",1,[2,3,4,8],1,0,"655000234",0,0,null,0],'
+                           f'"{aid}","{ts.group(1)}","{sg.group(1)}"]')
+                  payload = "f.req=" + urllib.parse.quote(json.dumps([[["Fbv4je", inner]]]))
+                  breq = urllib.request.Request(
+                      "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
+                      data=payload.encode(),
+                      headers={
+                          **HEADERS,
+                          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+                          "Referer": "https://news.google.com/",
+                      })
+                  resp = urllib.request.urlopen(breq, timeout=30).read().decode("utf-8", "ignore")
+                  i = resp.find("garturlres")
+                  if i == -1:
+                      return url
+                  j = resp.find("https://", i)
+                  if j == -1:
+                      return url
+                  k = j
+                  while k < len(resp) and resp[k] not in '"\\':
+                      k += 1
+                  real = resp[j:k].replace("\\/", "/")
+                  return real if real.startswith("http") else url
+              except Exception:
+                  return url
           def try_fetch(url, attempts=3):
               last = None
               for i in range(attempts):
@@ -198,6 +246,7 @@ jobs:
               raise last
           def main():
               errors, seen = [], set()
+              resolved = {"ok": 0, "fail": 0}
               per_source = {name: [] for name, _ in SOURCES}
               for name, feeds in SOURCES:
                   ok = False
@@ -216,15 +265,23 @@ jobs:
                               errors.append(f"{name}: {u} -> пустая лента")
                               continue
                           added = 0
-                          for t, l, d in items[:40]:
+                          n_max = 15 if kind == "gnews" else 40
+                          for t, l, d in items[:n_max]:
                               t = clean_title(t)
                               if not is_junk_title(t):
-                                  if name == "Свободный" and "asn24.ru" in l and "свободн" not in t.lower():
+                                  l2 = resolve_gnews_url(l) if kind == "gnews" else l
+                                  if kind == "gnews":
+                                      time.sleep(0.5)
+                                      if l2 != l:
+                                          resolved["ok"] += 1
+                                      else:
+                                          resolved["fail"] += 1
+                                  if name == "Свободный" and "asn24.ru" in l2 and "свободн" not in t.lower():
                                       continue
-                                  if l in seen:
+                                  if l2 in seen:
                                       continue
-                                  seen.add(l)
-                                  per_source[name].append({"source": name, "title": clean_title(t), "link": l, "date": d})
+                                  seen.add(l2)
+                                  per_source[name].append({"source": name, "title": t, "link": l2, "date": d})
                                   added += 1
                           if added:
                               ok = True
@@ -251,7 +308,8 @@ jobs:
               }
               with open("news.json", "w", encoding="utf-8") as f:
                   json.dump(out, f, ensure_ascii=False, indent=1)
-              print(f"items={len(out['items'])} errors={len(errors)}")
+              total = resolved["ok"] + resolved["fail"]
+              print(f"items={len(out['items'])} errors={len(errors)} gnews_resolved={resolved['ok']}/{total}")
           main()
       - name: Коммит news.json
         run: |
