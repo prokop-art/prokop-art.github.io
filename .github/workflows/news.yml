@@ -32,7 +32,7 @@ jobs:
           SOURCES = [
               ("Зейские огни", [
                   ("gzt", "https://www.gzt-sv.ru/"),
-                  ("gnews", "https://news.google.com/rss/search?q=site%3Agzt-sv.ru&hl=ru&gl=RU&ceid=RU:ru"),
+                  ("gnews", "https://news.google.com/rss/search?q=site%3Agzt-sv.ru%2Fnews&hl=ru&gl=RU&ceid=RU:ru"),
               ]),
               ("Свободный", [
                   ("rss", "https://asn24.ru/news/rss.php"),
@@ -105,6 +105,7 @@ jobs:
                           items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
               return items
           LOCAL_TZ = timezone(timedelta(hours=9))
+          NAME_RE = re.compile(r'^[А-ЯЁ][а-яё]+\s+[А-ЯЁ][а-яё]+$')
           def is_junk_title(t):
               if not t:
                   return True
@@ -115,6 +116,8 @@ jobs:
               if re.search(r'\w+":"', t):
                   return True
               if re.match(r'^тема[\s:]+', t, re.I):
+                  return True
+              if NAME_RE.match(t) and len(t.split()) == 2:
                   return True
               return False
           STOP_TITLES = ("cookie", "©", "контакты", "правила использования",
