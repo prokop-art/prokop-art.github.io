@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-14T08:12:10.779245+00:00",
+ "updated": "2026-12-14T10:02:39.501408+00:00",
  "items": [
   {
    "source": "Зейские огни",
-   "title": "Два важных для города документа обсудили и одобрили свободненские депутаты",
-   "link": "https://www.gzt-sv.ru/news/256054-dva-vazhnyh-goroda-dokumenta-obsudili",
-   "date": "2026-12-12T20:37:05+00:00"
+   "title": "Хоккейная команда «Союз» из Свободного завоевала Кубок Владимира Барахтенко",
+   "link": "https://www.gzt-sv.ru/news/256066-hokkejnaya-komanda-soyuz-svobodnogo-zavoevala",
+   "date": "2026-12-14T09:45:13+00:00"
   },
   {
    "source": "Свободный",
@@ -15,15 +15,33 @@
   },
   {
    "source": "Амурская область",
-   "title": "Амурская область закупила для муниципалитетов 11 спецмашин за 166 миллионов рублей (ФОТО)",
-   "link": "https://asn24.ru/news/society/amurskaya-oblast-zakupila-dlya-munitsipalitetov-11-spetsmashin-za-166-millionov-rubley-foto-14-12-2026/",
-   "date": "2026-12-14T08:06:00+00:00"
+   "title": "Заплатил 257 000 рублей и извинился: в Благовещенске закрыли дело о ДТП с пострадавшей пассажиркой",
+   "link": "https://asn24.ru/news/crime/zaplatil-257-000-rubley-i-izvinilsya-v-blagoveshchenske-zakryli-delo-o-dtp-s-postradavshey-passazhir-14-12-2026/",
+   "date": "2026-12-14T09:09:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Главврач больницы в Индии продал младенца, чьи родители не смогли оплатить лечение",
-   "link": "https://portamur.ru/neighbours/glavvrach-bolnitsyi-v-indii-prodal-mladentsa-chi-roditeli-ne-smogli-oplatit-lechenie//",
-   "date": "2026-12-14T08:07:00+00:00"
+   "title": "Амурчане за неделю забрали с елки в правительстве почти 300 писем с детскими желаниями",
+   "link": "https://portamur.ru/news/detail/amurchane-za-nedelyu-zabrali-s-elki-v-pravitelstve-pochti-pisem-s-detskimi-jelaniyami//",
+   "date": "2026-12-14T09:36:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Два важных для города документа обсудили и одобрили свободненские депутаты",
+   "link": "https://www.gzt-sv.ru/news/256054-dva-vazhnyh-goroda-dokumenta-obsudili",
+   "date": "2026-12-12T20:37:05+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Российский космонавт показал, как выглядит метеорный поток Геминиды с борта МКС (ФОТО)",
+   "link": "https://asn24.ru/news/society/rossiyskiy-kosmonavt-pokazal-kak-vyglyadit-meteornyy-potok-geminidy-s-borta-mks-foto-14-12-2026/",
+   "date": "2026-12-14T08:28:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "В Благовещенске студентку оштрафовали за перепродажу банковских карт",
+   "link": "https://portamur.ru/news/detail/v-blagoveschenske-studentku-oshtrafovali-za-pereprodaju-bankovskih-kart//",
+   "date": "2026-12-14T09:21:00+00:00"
   },
   {
    "source": "Зейские огни",
@@ -33,15 +51,15 @@
   },
   {
    "source": "Амурская область",
-   "title": "Во Владивостоке 12-летний мальчик получил сотрясение, врезавшись в дерево на ледянке",
-   "link": "https://asn24.ru/news/crime/vo-vladivostoke-12-letniy-malchik-poluchil-sotryasenie-vrezavshis-v-derevo-na-ledyanke-14-12-2026/",
-   "date": "2026-12-14T07:47:00+00:00"
+   "title": "Амурская область закупила для муниципалитетов 11 спецмашин за 166 миллионов рублей (ФОТО)",
+   "link": "https://asn24.ru/news/society/amurskaya-oblast-zakupila-dlya-munitsipalitetov-11-spetsmashin-za-166-millionov-rubley-foto-14-12-2026/",
+   "date": "2026-12-14T08:06:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Пьяную девушку-подростка обнаружили в благовещенском торговом центре",
-   "link": "https://portamur.ru/news/detail/pyanuyu-devushku-podrostka-obnarujili-v-blagoveschenskom-torgovom-tsentre//",
-   "date": "2026-12-14T08:01:00+00:00"
+   "title": "В Приамурье медики провели 26 тысяч онлайн-консультаций через чат-бот",
+   "link": "https://portamur.ru/news/detail/v-priamure-mediki-proveli-tyisyach-onlayn-konsultatsiy-cherez-chat-bot//",
+   "date": "2026-12-14T09:05:00+00:00"
   },
   {
    "source": "Зейские огни",
@@ -51,15 +69,15 @@
   },
   {
    "source": "Амурская область",
-   "title": "В Благовещенске строительная компания погасила долг в 28 миллионов после ареста недостроенного дома",
-   "link": "https://asn24.ru/news/society/v-blagoveshchenske-stroitelnaya-kompaniya-pogasila-dolg-v-28-millionov-posle-aresta-nedostroennogo-d-14-12-2026/",
-   "date": "2026-12-14T07:32:00+00:00"
+   "title": "Во Владивостоке 12-летний мальчик получил сотрясение, врезавшись в дерево на ледянке",
+   "link": "https://asn24.ru/news/crime/vo-vladivostoke-12-letniy-malchik-poluchil-sotryasenie-vrezavshis-v-derevo-na-ledyanke-14-12-2026/",
+   "date": "2026-12-14T07:47:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "В Благовещенске фирма погасила долг после ареста недостроенного дома",
-   "link": "https://portamur.ru/news/detail/v-blagoveschenske-firma-pogasila-dolg-posle-aresta-nedostroennogo-doma//",
-   "date": "2026-12-14T07:50:00+00:00"
+   "title": "В Благовещенске «управляйку» оштрафовали на 250 тысяч за грязь и потоп в многоэтажке",
+   "link": "https://portamur.ru/news/detail/v-blagoveschenske-upravlyayku-oshtrafovali-na-tyisyach-za-gryaz-i-potop-v-mnogoetajke//",
+   "date": "2026-12-14T08:44:00+00:00"
   },
   {
    "source": "Зейские огни",
@@ -69,15 +87,15 @@
   },
   {
    "source": "Амурская область",
-   "title": "МТС запустила LTE в центре Прогресса",
-   "link": "https://asn24.ru/news/partners/mts-zapustila-lte-v-tsentre-progressa-14-12-2026/",
-   "date": "2026-12-14T07:21:11+00:00"
+   "title": "В Благовещенске строительная компания погасила долг в 28 миллионов после ареста недостроенного дома",
+   "link": "https://asn24.ru/news/society/v-blagoveshchenske-stroitelnaya-kompaniya-pogasila-dolg-v-28-millionov-posle-aresta-nedostroennogo-d-14-12-2026/",
+   "date": "2026-12-14T07:32:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Благовещенск получил новый экскаватор-погрузчик",
-   "link": "https://portamur.ru/news/detail/blagoveschensk-poluchil-novyiy-ekskavator-pogruzchik//",
-   "date": "2026-12-14T07:37:00+00:00"
+   "title": "Пьяное вождение оставило 50-летнего благовещенца без «Тойоты»",
+   "link": "https://portamur.ru/news/detail/pyanoe-vojdenie-ostavilo-letnego-blagoveschentsa-bez-toyotyi//",
+   "date": "2026-12-14T08:20:00+00:00"
   },
   {
    "source": "Зейские огни",
@@ -87,15 +105,15 @@
   },
   {
    "source": "Амурская область",
-   "title": "Только треть благовещенцев поддерживает повышение возраста совершеннолетия до 21 года",
-   "link": "https://asn24.ru/news/society/tolko-tret-blagoveshchentsev-podderzhivaet-povyshenie-vozrasta-sovershennoletiya-do-21-goda--14-12-2026/",
-   "date": "2026-12-14T07:16:00+00:00"
+   "title": "МТС запустила LTE в центре Прогресса",
+   "link": "https://asn24.ru/news/partners/mts-zapustila-lte-v-tsentre-progressa-14-12-2026/",
+   "date": "2026-12-14T07:21:11+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Амурская область станет центром межрегионального газохимического кластера на Дальнем Востоке",
-   "link": "https://portamur.ru/news/detail/amurskaya-oblast-stanet-tsentrom-mejregionalnogo-gazohimicheskogo-klastera-na-dalnem-vostoke//",
-   "date": "2026-12-14T07:18:00+00:00"
+   "title": "Главврач больницы в Индии продал младенца, чьи родители не смогли оплатить лечение",
+   "link": "https://portamur.ru/neighbours/glavvrach-bolnitsyi-v-indii-prodal-mladentsa-chi-roditeli-ne-smogli-oplatit-lechenie//",
+   "date": "2026-12-14T08:07:00+00:00"
   },
   {
    "source": "Зейские огни",
@@ -105,15 +123,15 @@
   },
   {
    "source": "Амурская область",
-   "title": "Амурчанин выстрелил во внедорожник соседа, который не расплатился за ремонт машины",
-   "link": "https://asn24.ru/news/crime/amurchanin-vystrelil-vo-vnedorozhnik-soseda-kotoryy-ne-rasplatilsya-za-remont-mashiny-14-12-2026/",
-   "date": "2026-12-14T07:01:00+00:00"
+   "title": "Только треть благовещенцев поддерживает повышение возраста совершеннолетия до 21 года",
+   "link": "https://asn24.ru/news/society/tolko-tret-blagoveshchentsev-podderzhivaet-povyshenie-vozrasta-sovershennoletiya-do-21-goda--14-12-2026/",
+   "date": "2026-12-14T07:16:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "В Благовещенске полностью открыли для прогулок «Амурский лес»",
-   "link": "https://portamur.ru/news/detail/v-blagoveschenske-polnostyu-otkryili-dlya-progulok-amurskiy-les//",
-   "date": "2026-12-14T07:03:00+00:00"
+   "title": "Пьяную девушку-подростка обнаружили в благовещенском торговом центре",
+   "link": "https://portamur.ru/news/detail/pyanuyu-devushku-podrostka-obnarujili-v-blagoveschenskom-torgovom-tsentre//",
+   "date": "2026-12-14T08:01:00+00:00"
   },
   {
    "source": "Зейские огни",
@@ -123,33 +141,15 @@
   },
   {
    "source": "Амурская область",
-   "title": "Дионир, Изабелла, Марсель и Лиана: амурчане продолжают давать новорожденным оригинальные имена",
-   "link": "https://asn24.ru/news/society/dionir-izabella-marsel-i-liana-amurchane-prodolzhayut-davat-novorozhdennym-originalnye-imena--14-12-2026/",
-   "date": "2026-12-14T06:45:00+00:00"
+   "title": "Амурчанин выстрелил во внедорожник соседа, который не расплатился за ремонт машины",
+   "link": "https://asn24.ru/news/crime/amurchanin-vystrelil-vo-vnedorozhnik-soseda-kotoryy-ne-rasplatilsya-za-remont-mashiny-14-12-2026/",
+   "date": "2026-12-14T07:01:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "В Приамурье с начала года тысячам работников выплатили почти два миллиарда рублей долгов по зарплате",
-   "link": "https://portamur.ru/news/detail/v-priamure-s-nachala-goda-tyisyacham-rabotnikov-vyiplatili-pochti-dva-milliarda-rubley-dolgov-po-zar//",
-   "date": "2026-12-14T06:39:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Благодарности администрации Свободного вручили муниципальным служащим на планёрке",
-   "link": "https://www.gzt-sv.ru/news/256012-blagodarnosti-administratsii-svobodnogo-vruchili-munitsipalnym",
-   "date": "2026-12-10T09:26:47+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "С помощью карты дроппера из Приамурья мошенники успели перевести более 600 000 рублей",
-   "link": "https://asn24.ru/news/crime/s-pomoshchyu-karty-droppera-iz-priamurya-moshenniki-uspeli-perevesti-bolee-600-000-rubley-14-12-2026/",
-   "date": "2026-12-14T06:30:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Автоманьяк в Новосибирске устроил кислотный террор",
-   "link": "https://portamur.ru/neighbours/avtomanyak-v-novosibirske-ustroil-kislotnyiy-terror//",
-   "date": "2026-12-14T06:31:00+00:00"
+   "title": "В Благовещенске фирма погасила долг после ареста недостроенного дома",
+   "link": "https://portamur.ru/news/detail/v-blagoveschenske-firma-pogasila-dolg-posle-aresta-nedostroennogo-doma//",
+   "date": "2026-12-14T07:50:00+00:00"
   }
  ],
  "errors": []
