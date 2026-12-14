@@ -106,10 +106,27 @@ jobs:
                           items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
               return items
           LOCAL_TZ = timezone(timedelta(hours=9))
+          def is_junk_title(t):
+              if not t:
+                  return True
+              if "{" in t or "}" in t:
+                  return True
+              if "screen_name" in t or "userapi" in t or "photo_" in t:
+                  return True
+              if re.search(r'\w+":"', t):
+                  return True
+              return False
+          def vk_date_before(text, pos):
+              dm = re.search(r'\b(\d{2})-(\d{2})-(\d{4})\b', text[max(0, pos-12000):pos])
+              if dm:
+                  dd, mo, yy = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
+                  if 2020 <= yy <= 2027 and 1 <= mo <= 12 and 1 <= dd <= 31:
+                      return datetime(yy, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
+              return ""
           def parse_vk(raw, base_url):
               text = raw.decode("utf-8", errors="ignore")
               items, seen = [], set()
-              # Способ 1: ссылки в href (как раньше)
+              # Способ 1: ссылки в href
               for m in re.finditer(r'href="([^"]+)"', text):
                   h = m.group(1)
                   target = ""
@@ -121,12 +138,7 @@ jobs:
                       target = h
                   if "gzt-sv.ru/news/" not in target:
                       continue
-                  d = ""
-                  dm = re.search(r'\b(\d{2})-(\d{2})-(\d{4})\b', text[max(0, m.start()-12000):m.start()])
-                  if dm:
-                      dd, mo, yy = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
-                      if 2020 <= yy <= 2027 and 1 <= mo <= 12 and 1 <= dd <= 31:
-                          d = datetime(yy, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
+                  d = vk_date_before(text, m.start())
                   window = text[max(0, m.start()-12000):m.start()+3000]
                   block = None
                   for bm in re.finditer(r'wall_post_text[^>]*>(.*?)</div>', window, re.S):
@@ -146,7 +158,7 @@ jobs:
                       cand = re.findall(r'>([^<>]{30,300})<', window)
                       if cand:
                           title = html.unescape(cand[-1]).strip()[:140]
-                  if not title or "gzt-sv" in title.lower():
+                  if not title or is_junk_title(title) or "gzt-sv" in title.lower():
                       continue
                   if target not in seen:
                       seen.add(target)
@@ -160,22 +172,26 @@ jobs:
                       flat = re.sub(r'^Действия\s*', '', flat)
                       if len(flat) < 30:
                           continue
+                      lm = re.search(r'gzt-sv\.ru/news/(\d+)', flat)
+                      if not lm:
+                          continue
+                      link = "https://www.gzt-sv.ru/news/" + lm.group(1)
+                      if link in seen2:
+                          continue
                       d = ""
                       dm = re.search(r'\b(\d{2})-(\d{2})-(\d{4})\b', flat)
                       if dm:
                           dd, mo, yy = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
                           if 2020 <= yy <= 2027 and 1 <= mo <= 12 and 1 <= dd <= 31:
                               d = datetime(yy, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
-                      lm = re.search(r'gzt-sv\.ru/news/(\d+)', flat)
-                      link = ("https://www.gzt-sv.ru/news/" + lm.group(1)) if lm else base_url
                       cut = flat[:140]
                       title = cut[:cut.rfind(" ")] if len(flat) > 140 and " " in cut else cut
                       title = re.sub(r'\s*www\.gzt-sv\.ru.*$', '', title).strip()
                       for tail in (" Отправить реакцию", " Отправить"):
                           if title.endswith(tail):
                               title = title[:-len(tail)].strip()
-                      if len(title) >= 15 and title not in seen2:
-                          seen2.add(title)
+                      if len(title) >= 15 and not is_junk_title(title) and title not in seen2:
+                          seen2.add(link)
                           items2.append((title, link, d))
                   if len(items2) > len(items):
                       items = items2
@@ -231,7 +247,7 @@ jobs:
                   if t.endswith(suffix):
                       return t[: -len(suffix)].strip()
               return t
-          def try_fetch(url, attempts=2):
+          def try_fetch(url, attempts=3):
               last = None
               for i in range(attempts):
                   try:
@@ -239,7 +255,7 @@ jobs:
                   except Exception as e:
                       last = e
                       if i < attempts - 1:
-                          time.sleep(3)
+                          time.sleep(4)
               raise last
           def main():
               errors, seen = [], set()
