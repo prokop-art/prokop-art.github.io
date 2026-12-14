@@ -31,8 +31,8 @@ jobs:
           }
           SOURCES = [
               ("Зейские огни", [
-                  ("gzt", "https://www.gzt-sv.ru/"),
                   ("gnews", "https://news.google.com/rss/search?q=site%3Agzt-sv.ru%2Fnews&hl=ru&gl=RU&ceid=RU:ru"),
+                  ("gzt", "https://www.gzt-sv.ru/"),
               ]),
               ("Свободный", [
                   ("rss", "https://asn24.ru/news/rss.php"),
@@ -106,8 +106,13 @@ jobs:
               return items
           LOCAL_TZ = timezone(timedelta(hours=9))
           NAME_RE = re.compile(r'^[А-ЯЁ][а-яё]+\s+[А-ЯЁ][а-яё]+$')
+          GENERIC_TITLES = {"новости", "главная", "лента новостей", "все новости"}
           def is_junk_title(t):
               if not t:
+                  return True
+              if t.strip().lower() in GENERIC_TITLES:
+                  return True
+              if len(t.strip()) < 15:
                   return True
               if "{" in t or "}" in t:
                   return True
