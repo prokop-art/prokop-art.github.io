@@ -32,6 +32,8 @@ jobs:
           SOURCES = [
               ("Зейские огни", [
                   ("vk", "https://vk.ru/gztsv"),
+                  ("vk", "https://m.vk.com/gztsv"),
+                  ("gnews", "https://news.google.com/rss/search?q=site%3Agzt-sv.ru&hl=ru&gl=RU&ceid=RU:ru"),
               ]),
               ("Свободный", [
                   ("rss", "https://asn24.ru/news/rss.php"),
@@ -104,35 +106,32 @@ jobs:
                           items.append((html.unescape(t), le, parse_date(en.findtext(ns + "updated") or en.findtext(ns + "published") or "")))
               return items
           LOCAL_TZ = timezone(timedelta(hours=9))
-          def vk_date_before(text, pos):
-              last = None
-              for m in re.finditer(r'(\d{2})-(\d{2})-(\d{4})', text[:pos]):
-                  last = m
-              if last:
-                  dd, mo, yy = int(last.group(1)), int(last.group(2)), int(last.group(3))
-                  if 2020 <= yy <= 2027 and 1 <= mo <= 12 and 1 <= dd <= 31:
-                      return datetime(yy, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
-              return ""
           def parse_vk(raw, base_url):
               text = raw.decode("utf-8", errors="ignore")
-              links = []
-              for m in re.finditer(r'href="(https?://(?:vk\.com|vk\.ru)/away\.php\?to=([^"]+))"', text):
-                  target = urllib.parse.unquote(m.group(2))
-                  if "gzt-sv.ru/news/" in target:
-                      links.append((m.start(), target))
-              for m in re.finditer(r'href="((?:https?://)?(?:www\.)?gzt-sv\.ru/news/[^"]+)"', text):
-                  links.append((m.start(), urllib.parse.urljoin("https://www.gzt-sv.ru/", m.group(1))))
-              links.sort(key=lambda x: x[0])
               items, seen = [], set()
-              for pos, link in links:
-                  if link in seen:
+              # Способ 1: ссылки в href (как раньше)
+              for m in re.finditer(r'href="([^"]+)"', text):
+                  h = m.group(1)
+                  target = ""
+                  if "away.php" in h:
+                      mm = re.search(r'to=([^&"]+)', h)
+                      if mm:
+                          target = urllib.parse.unquote(mm.group(1))
+                  else:
+                      target = h
+                  if "gzt-sv.ru/news/" not in target:
                       continue
-                  d = vk_date_before(text, pos)
-                  window = text[max(0, pos-12000):pos+3000]
+                  d = ""
+                  dm = re.search(r'\b(\d{2})-(\d{2})-(\d{4})\b', text[max(0, m.start()-12000):m.start()])
+                  if dm:
+                      dd, mo, yy = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
+                      if 2020 <= yy <= 2027 and 1 <= mo <= 12 and 1 <= dd <= 31:
+                          d = datetime(yy, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
+                  window = text[max(0, m.start()-12000):m.start()+3000]
                   block = None
-                  for m in re.finditer(r'wall_post_text[^>]*>(.*?)</div>', window, re.S):
-                      if m.start() <= pos <= m.end():
-                          block = m.group(1)
+                  for bm in re.finditer(r'wall_post_text[^>]*>(.*?)</div>', window, re.S):
+                      if bm.start() <= m.start() <= bm.end():
+                          block = bm.group(1)
                           break
                   if block is None:
                       blocks = re.findall(r'wall_post_text[^>]*>(.*?)</div>', window, re.S)
@@ -140,29 +139,47 @@ jobs:
                           block = blocks[-1]
                   title = ""
                   if block:
-                      first_line = re.split(r'<br', block)[0]
-                      t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', first_line))).strip()
-                      if len(t) >= 12:
-                          title = t
-                      else:
-                          t2 = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', block))).strip()
-                          if t2:
-                              cut = t2[:120]
-                              if len(t2) > 120:
-                                  cut = cut[:cut.rfind(" ")] if " " in cut else cut
-                              title = cut
+                      t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', block))).strip()
+                      cut = t[:140]
+                      title = cut[:cut.rfind(" ")] if len(t) > 140 and " " in cut else cut
                   if not title:
                       cand = re.findall(r'>([^<>]{30,300})<', window)
                       if cand:
-                          title = html.unescape(cand[-1]).strip().split(". ")[0][:120]
+                          title = html.unescape(cand[-1]).strip()[:140]
                   if not title or "gzt-sv" in title.lower():
                       continue
-                  for tail in (" Отправить реакцию", " Отправить", "©"):
-                      if title.endswith(tail):
-                          title = title[:-len(tail)].strip()
-                  seen.add(link)
-                  items.append((title, link, d))
-              print(f"vk: links={len(links)} items={len(items)}")
+                  if target not in seen:
+                      seen.add(target)
+                      items.append((title, target, d))
+              # Способ 2: разбор текста по блокам «Gzt-sv - Новости Амурской области»
+              if len(items) < 3:
+                  items2, seen2 = [], set()
+                  parts = re.split(r'Gzt-sv - Новости Амурской области', text)
+                  for part in parts[1:]:
+                      flat = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', part))).strip()
+                      flat = re.sub(r'^Действия\s*', '', flat)
+                      if len(flat) < 30:
+                          continue
+                      d = ""
+                      dm = re.search(r'\b(\d{2})-(\d{2})-(\d{4})\b', flat)
+                      if dm:
+                          dd, mo, yy = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
+                          if 2020 <= yy <= 2027 and 1 <= mo <= 12 and 1 <= dd <= 31:
+                              d = datetime(yy, mo, dd, 12, 0, tzinfo=LOCAL_TZ).isoformat()
+                      lm = re.search(r'gzt-sv\.ru/news/(\d+)', flat)
+                      link = ("https://www.gzt-sv.ru/news/" + lm.group(1)) if lm else base_url
+                      cut = flat[:140]
+                      title = cut[:cut.rfind(" ")] if len(flat) > 140 and " " in cut else cut
+                      title = re.sub(r'\s*www\.gzt-sv\.ru.*$', '', title).strip()
+                      for tail in (" Отправить реакцию", " Отправить"):
+                          if title.endswith(tail):
+                              title = title[:-len(tail)].strip()
+                      if len(title) >= 15 and title not in seen2:
+                          seen2.add(title)
+                          items2.append((title, link, d))
+                  if len(items2) > len(items):
+                      items = items2
+              print(f"vk: items={len(items)}")
               return items
           STOP_TITLES = ("cookie", "©", "контакты", "правила использования",
                          "связаться", "все материалы", "размещение рекламы")
