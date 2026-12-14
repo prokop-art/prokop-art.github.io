@@ -217,6 +217,7 @@ jobs:
                               continue
                           added = 0
                           for t, l, d in items[:40]:
+                              t = clean_title(t)
                               if not is_junk_title(t):
                                   if name == "Свободный" and "asn24.ru" in l and "свободн" not in t.lower():
                                       continue
