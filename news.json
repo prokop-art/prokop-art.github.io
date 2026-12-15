@@ -1,11 +1,35 @@
 {
- "updated": "2026-12-15T04:12:07.951294+00:00",
+ "updated": "2026-12-15T06:02:42.455861+00:00",
  "items": [
   {
    "source": "Зейские огни",
    "title": "Исход игры хоккеистов «Союза» с благовещенским «Металлургом» решили буллиты",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOd0xCNkE2ZV9WbDdvRS03ei1SS2NiOTN3MlQzOVIxYWtpcGVNZm9GVHlUMGphRHpzMERjMUtpOUZvdXl0RkxaY2hNRUFnVWpQUkxlRXl0eWN5OFMybEpDUkdyRXo5SF9nZzVHUmdkei10ekc3S3VCWWlGQ0ZSWF82R0tHRjJiUQ?oc=5",
+   "link": "https://www.gzt-sv.ru/news/256064-ishod-igry-hokkeistov-soyuza-blagoveshhenskim",
    "date": "2026-12-14T10:37:46+00:00"
+  },
+  {
+   "source": "Свободный",
+   "title": "В Свободном оштрафовали продавца, наклеившего объявления на стенды с новогодними открытками (ФОТО)",
+   "link": "https://asn24.ru/news/society/v-svobodnom-oshtrafovali-prodavtsa-nakleivshego-obyavleniya-na-stendy-s-novogodnimi-otkrytkami-foto-15-12-2026/",
+   "date": "2026-12-15T05:22:00+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Благовещенка через суд взыскала с застройщика более 400 000 рублей за задержку сдачи квартиры",
+   "link": "https://asn24.ru/news/society/blagoveshchenka-cherez-sud-vzyskala-s-zastroyshchika-bolee-400-000-rubley-za-zaderzhku-sdachi-kvarti-15-12-2026/",
+   "date": "2026-12-15T05:53:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Мерчендайзеру, насмерть сбившего тележкой пенсионерку в супермаркете Благовещенска, вынесли приговор",
+   "link": "https://portamur.ru/news/detail/merchendayzeru-nasmert-sbivshego-telejkoy-pensionerku-v-supermarkete-blagoveschenska-vyinesli-prigov//",
+   "date": "2026-12-15T05:51:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "На историческом храме в Свободном засияли новые купола и кресты",
+   "link": "https://www.gzt-sv.ru/news/256065-istoricheskom-hrame-svobodnom-zasiyali-novye",
+   "date": "2026-12-14T10:27:42+00:00"
   },
   {
    "source": "Свободный",
@@ -15,21 +39,111 @@
   },
   {
    "source": "Амурская область",
+   "title": "«Это я неуклюжий»: губернатор Хабаровского края охотился на медведя и сломал ногу",
+   "link": "https://asn24.ru/news/society/eto-ya-neuklyuzhiy-gubernator-khabarovskogo-kraya-okhotilsya-na-medvedya-i-slomal-nogu-15-12-2026/",
+   "date": "2026-12-15T05:38:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "В Благовещенске суд оштрафовал жителя Санкт-Петербурга за кражу данных и микрозаймы",
+   "link": "https://portamur.ru/news/detail/v-blagoveschenske-sud-oshtrafoval-jitelya-sankt-peterburga-za-kraju-dannyih-i-mikrozaymyi//",
+   "date": "2026-12-15T05:37:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Хоккейная команда «Союз» из Свободного завоевала Кубок Владимира Барахтенко",
+   "link": "https://www.gzt-sv.ru/news/256066-hokkejnaya-komanda-soyuz-svobodnogo-zavoevala",
+   "date": "2026-12-14T09:45:13+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Семья из Благовещенска вошла в число победителей всероссийского конкурса «Читаем всей семьей» (ФОТО)",
+   "link": "https://asn24.ru/news/society/semya-iz-blagoveshchenska-voshla-v-chislo-pobediteley-vserossiyskogo-konkursa-chitaem-vsey-semey-fot-15-12-2026/",
+   "date": "2026-12-15T05:07:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Серьезный пожар в Свободном тушили больше девяти часов",
+   "link": "https://portamur.ru/news/detail/sereznyiy-pojar-v-svobodnom-tushili-bolshe-devyati-chasov//",
+   "date": "2026-12-15T05:18:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Два важных для города документа обсудили и одобрили свободненские депутаты",
+   "link": "https://www.gzt-sv.ru/news/256054-dva-vazhnyh-goroda-dokumenta-obsudili",
+   "date": "2026-12-12T20:37:05+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "В Крыму задержали 19-летнего курьера мошенников, обманувшего пожилых родственниц участников СВО из Приамурья",
+   "link": "https://asn24.ru/news/crime/v-krymu-zaderzhali-19-letnego-kurera-moshennikov-obmanuvshego-pozhilykh-rodstvennits-uchastnikov-svo-15-12-2026/",
+   "date": "2026-12-15T04:51:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "В Иркутской области похитили машину вместе с собакой",
+   "link": "https://portamur.ru/neighbours/v-irkutskoy-oblasti-pohitili-mashinu-vmeste-s-sobakoy//",
+   "date": "2026-12-15T05:15:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "В детском саду Свободного завершают монтаж инженерных систем и приступают к внутренней отделке",
+   "link": "https://www.gzt-sv.ru/news/256051-detskom-sadu-svobodnogo-zavershayut-montazh",
+   "date": "2026-12-12T19:11:14+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Долина лотосов в Хинганском заповеднике вошла в топ-10 популярных мест для экотуризма в России",
+   "link": "https://asn24.ru/news/priroda/dolina-lotosov-v-khinganskom-zapovednike-voshla-v-top-10-populyarnykh-mest-dlya-ekoturizma-v-rossii-15-12-2026/",
+   "date": "2026-12-15T04:36:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "В Приамурье золотодобывающая компания погасила многомиллионный долг после ареста счетов",
+   "link": "https://portamur.ru/news/detail/v-priamure-zolotodobyivayuschaya-kompaniya-pogasila-mnogomillionnyiy-dolg-posle-aresta-schetov//",
+   "date": "2026-12-15T05:05:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Паспорта в честь Дня Конституции вручили молодым свободненцам",
+   "link": "https://www.gzt-sv.ru/news/256039-pasporta-chest-dnya-konstitutsii-vruchili",
+   "date": "2026-12-11T09:04:11+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "В Приамурье рабочего зажало прессом мусоровоза: мужчина получил переломы ребер",
+   "link": "https://asn24.ru/news/crime/v-priamure-rabochego-zazhalo-pressom-musorovoza-muzhchina-poluchil-perelomy-reber-15-12-2026/",
+   "date": "2026-12-15T04:20:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "На мосту Благовещенск — Хэйхэ планируют довести пропуск грузовиков до 1000 в сутки",
+   "link": "https://portamur.ru/news/detail/na-mostu-blagoveschensk-heyhe-planiruyut-dovesti-propusk-gruzovikov-do-v-sutki//",
+   "date": "2026-12-15T04:39:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Иметь знак отличия комплекса ГТО — престижно и перспективно",
+   "link": "https://www.gzt-sv.ru/news/256010-imet-znak-otlichiya-kompleksa-gto",
+   "date": "2026-12-10T21:08:07+00:00"
+  },
+  {
+   "source": "Амурская область",
    "title": "После прямой линии с президентом в Урушу, где не хватало врачей, направили студента-фельдшера",
    "link": "https://asn24.ru/news/medicina/posle-pryamoy-linii-s-prezidentom-v-urushu-gde-ne-khvatalo-vrachey-napravili-studenta-feldshera-15-12-2026/",
    "date": "2026-12-15T04:04:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "В Приамурье ожидается слабый ветер и до -37°",
-   "link": "https://portamur.ru/news/detail/v-priamure-ojidaetsya-slabyiy-veter-i-do//",
-   "date": "2026-12-15T04:04:00+00:00"
+   "title": "В Благовещенске стартовала оценка дворов-участников новогоднего конкурса",
+   "link": "https://portamur.ru/news/detail/v-blagoveschenske-startovala-otsenka-dvorov-uchastnikov-novogodnego-konkursa//",
+   "date": "2026-12-15T04:12:00+00:00"
   },
   {
    "source": "Зейские огни",
-   "title": "На историческом храме в Свободном засияли новые купола и кресты",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaDhoUkRoR1RvVUhsaFExWlJocmtVdzlTV0ZXTlNieEl3RFZjZHFoZUxWNnloakUtWnU5NzNYLWlRWWJJYzFwTlBfODhHQ2VzbE1YRHAyY2RfQW5LRGdGbjc0cHZsOFJHbnFrVVBjTjU5bXV3VDNlX3hnVndvcDBzNFBKeks?oc=5",
-   "date": "2026-12-14T10:27:42+00:00"
+   "title": "Всё больше многодетных семей в Свободном хотят иметь земельные участки",
+   "link": "https://www.gzt-sv.ru/news/256009-vsyo-mnogodetnyh-semej-svobodnom-hotyat",
+   "date": "2026-12-10T20:50:20+00:00"
   },
   {
    "source": "Амурская область",
@@ -39,117 +153,9 @@
   },
   {
    "source": "Порт Амур",
-   "title": "Житель Магадана пожаловался на женщину, назвавшую его маньяком",
-   "link": "https://portamur.ru/neighbours/jitel-magadana-pojalovalsya-na-jenschinu-nazvavshuyu-ego-manyakom//",
-   "date": "2026-12-15T03:56:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Хоккейная команда «Союз» из Свободного завоевала Кубок Владимира Барахтенко",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNaGt4ZGp5WjYwdG5CNDlRZmpMUzhqWlRwQUpJczBfSkdOUmdveHQ1NktDVmxUdXdsSWtSek5Bem10akhSNnAyZW5jVmE5dGJkV3JZV2VyeWtaX09xNlJXd2dPdGxOYU9laFVBMTJxdEdXTjIzRG1Zb2ozVEh0R2o0ckRWSjhyUQ?oc=5",
-   "date": "2026-12-14T09:45:13+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Прогноз погоды в Амурской области на 16 декабря (ПАЗЛ)",
-   "link": "https://asn24.ru/news/top/prognoz-pogody-v-amurskoy-oblasti-na-16-dekabrya-pazl-15-12-2026/",
-   "date": "2026-12-15T03:29:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "В Благовещенске дольщица отсудила у застройщика около 420 тысяч рублей",
-   "link": "https://portamur.ru/news/detail/v-blagoveschenske-dolschitsa-otsudila-u-zastroyschika-okolo-tyisyach-rubley//",
-   "date": "2026-12-15T03:38:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Два важных для города документа обсудили и одобрили свободненские депутаты",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE91Q0JhV2tuVmoxY01FNDVrQ0lYcGl6Tk9sZGNkMF8tRGlIaWozYk5ubHBrZ1pDYnV2OGlaTG51TlJ4cGZyTU1kWnJ5QTl3amQ4dU9ETV9iNFp5WkpINVVSSUxYLVZMSGxnSHhJOVNZbVMxc0pGMm51X0FYRQ?oc=5",
-   "date": "2026-12-12T20:37:05+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "В амурском селе сотрудница администрации матами пыталась разогнать двух споривших мужчин",
-   "link": "https://asn24.ru/news/society/v-amurskom-sele-sotrudnitsa-administratsii-matami-pytalas-razognat-dvukh-sporivshikh-muzhchin-15-12-2026/",
-   "date": "2026-12-15T03:07:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Авторскую куклу-талисман представила многодетная семья из Приамурья во всероссийском творческом проекте",
-   "link": "https://portamur.ru/news/detail/avtorskuyu-kuklu-talisman-predstavila-mnogodetnaya-semya-iz-priamurya-vo-vserossiyskom-tvorcheskom-p//",
-   "date": "2026-12-15T03:20:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "В детском саду Свободного завершают монтаж инженерных систем и приступают к внутренней отделке",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZTczcXVsZWdCQWoxYVlFSlZwUFJ1ZGNUT19wbG9WczJtNEloanlxenZMcVRsUDhzMzJvN05ya3hBcTRzenN0TXV5OVB3ZnVYcnBxZTdUVlVoYnFPZlVxT243b3BjbGZkbnk1Tng2ZUN1bncxdUFlM0VFSWx0XzVSekNWaw?oc=5",
-   "date": "2026-12-12T19:11:14+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Светящиеся цифры «2027» и гигантский соевый боб из снега: как Хэйхэ украшают к Новому году (ФОТО)",
-   "link": "https://asn24.ru/news/world/svetyashchiesya-tsifry-2027-i-gigantskiy-soevyy-bob-iz-snega-kak-kheykhe-ukrashayut-k-novomu-godu-fo-15-12-2026/",
-   "date": "2026-12-15T02:52:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Амурчанина отправили в колонию строгого режима за смертельное избиение знакомого",
-   "link": "https://portamur.ru/news/detail/amurchanina-otpravili-v-koloniyu-strogogo-rejima-za-smertelnoe-izbienie-znakomogo//",
-   "date": "2026-12-15T03:06:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Паспорта в честь Дня Конституции вручили молодым свободненцам",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZE1KSk95c0FaWjJqZDNoVmlKcFcxSzdxTnhEM01vVlN0SXdMS3F3eVhxRl9udjZhRmRrUDlFTFNiTVVNZ3RoWWRlQndsZEJRaGwxcFY2ZHJEazBHc0JVb2hfT2Q5dlhyZWJtaTZscVB6Q1FKLWFhR3M1VmVHNWxZdg?oc=5",
-   "date": "2026-12-11T09:04:11+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Амурчанин избил до смерти знакомого, заподозрив его в краже корма для лошадей",
-   "link": "https://asn24.ru/news/crime/amurchanin-izbil-do-smerti-znakomogo-zapodozriv-ego-v-krazhe-korma-dlya-loshadey-15-12-2026/",
-   "date": "2026-12-15T02:36:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "В Белогорске в июне пройдет 4-й Дальневосточный «Рок-н-моб»",
-   "link": "https://portamur.ru/news/detail/v-belogorske-v-iyune-proydet-y-dalnevostochnyiy-rok-n-mob//",
-   "date": "2026-12-15T02:56:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Иметь знак отличия комплекса ГТО — престижно и перспективно",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9IOVExY2xRYTNMazhUbTE0NElBeVVHZnJOQVBtTldQVmN2RmpvUmxkNW1JN18zYUpuWDBYa1JDX3NsZEQ1OEhsUXpRTVd3MXlWZTVsYmdjN1dXTmFJQnB3ZnZJc204LXk3dGFiMGE4ZUNBYVZia1E?oc=5",
-   "date": "2026-12-10T21:08:07+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "ДРСК формирует новое подразделение: будет обслуживать электросети Благовещенска",
-   "link": "https://asn24.ru/news/partners/drsk-formiruet-novoe-podrazdelenie-budet-obsluzhivat-elektroseti-blagoveshchenska--15-12-2026/",
-   "date": "2026-12-15T02:26:33+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "В Урушу после жалобы жительницы Владимиру Путину отправят фельдшера скорой",
-   "link": "https://portamur.ru/news/detail/v-urushu-posle-jalobyi-jitelnitsyi-vladimiru-putinu-otpravyat-feldshera-skoroy//",
-   "date": "2026-12-15T02:40:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Всё больше многодетных семей в Свободном хотят иметь земельные участки",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5OejhIOWp2RG44MWtuTzliZnZ0b3RaOEdicWtOUk5vamJETzRJZUxrei1jZ1RXUjEwVkExVWZtZXJSbVJpLVkzLVlKc2FUNFM0b2xySi05ZjAxT2JzcnZrVkxZMUlNQWNkeFBCUXgta1AzaG16Q3ZnWE9kRndDUQ?oc=5",
-   "date": "2026-12-10T20:50:20+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Мышками только пахнет: фотоловушка в Шимановском округе сняла озадаченную рысь (ВИДЕО)",
-   "link": "https://asn24.ru/news/priroda/myshkami-tolko-pakhnet-fotolovushka-v-shimanovskom-okruge-snyala-ozadachennuyu-rys-video-15-12-2026/",
-   "date": "2026-12-15T02:21:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Российская туристка умерла в камере полицейского участка в Таиланде",
-   "link": "https://portamur.ru/neighbours/rossiyskaya-turistka-umerla-v-kamere-politseyskogo-uchastka-v-tailande//",
-   "date": "2026-12-15T02:35:00+00:00"
+   "title": "В Приамурье ожидается слабый ветер и до -37°",
+   "link": "https://portamur.ru/news/detail/v-priamure-ojidaetsya-slabyiy-veter-i-do//",
+   "date": "2026-12-15T04:04:00+00:00"
   }
  ],
  "errors": []
