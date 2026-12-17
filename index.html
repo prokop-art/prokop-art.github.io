@@ -405,7 +405,7 @@ video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
       <p style="font-size:.95rem;margin-top:10px"><b>Вывод:</b> аварии в Свободном случаются регулярно. Держите запас питьевой воды дома и сохраните адрес этой страницы — при отключении она выручит первой.</p>
     </div>
 
-    <p style="text-align:center;margin:16px 0 4px"><a class="btn" href="voda.html">📊 Подробный разбор ситуации с водой →</a></p>
+    <div style="text-align:center;margin:18px 0 6px"><a class="btn" href="voda.html">📊 Подробный разбор ситуации с водой →</a></div>
 
     <p class="water-links">
       Официальные объявления: <a href="https://svob.amurobl.ru" target="_blank" rel="noopener">сайт администрации</a> ·
@@ -437,6 +437,8 @@ video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
 .ws-btn:hover{opacity:.88}
 .ws-wa{background:#25D366}.ws-tg{background:#2AABEE}.ws-mx{background:#7C4DFF}
 </style>
+
+
 <!-- /ВОДА В СВОБОДНОМ -->
 
 <section id="news">
@@ -494,7 +496,6 @@ video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
 <section class="freelance">
   <div class="container">
     <h2 class="sec-title">Открыты к разовым и постоянным заказам</h2>
-    <p class="sec-sub"></p>
     <ul>
       <li>Обработка фото для объявлений и соцсетей</li>
       <li>Восстановление архивных снимков для музея или школы</li>
@@ -769,9 +770,9 @@ body.xmas-on header{top:34px}
 })();
 </script>
 
-<!-- ФОНОВАЯ МУЗЫКА -->
-<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
-<button id="music-btn" title="Музыка вкл/выкл">♪</button>
+<!-- ФОНОВАЯ МУЗЫКА (плейлист из ваших песен, тихая громкость 30%) -->
+<audio id="bg-music" preload="auto"></audio>
+<button id="music-btn" title="Музыка — наша работа (вкл/выкл)">♪</button>
 
 <style>
 #music-btn{position:fixed;right:16px;bottom:16px;z-index:1500;width:48px;height:48px;
@@ -783,13 +784,32 @@ body.xmas-on header{top:34px}
 
 <script>
 (function () {
+  /* ПЛЕЙЛИСТ: свои песни кладите в корень репозитория с такими именами.
+     Ненужные строки можно удалить, а при желании добавить music06.mp3 и далее. */
+  var TRACKS = ["music01.mp3", "music02.mp3", "music03.mp3", "music04.mp3", "music05.mp3"];
+  var VOLUME = 0.3; /* тихая фоновая громкость — 30% */
+
   var audio = document.getElementById("bg-music");
   var btn = document.getElementById("music-btn");
-  var started = false;
+  var started = false, ready = false, idx = 0;
+
+  audio.volume = VOLUME;
+
+  function tryLoad() {
+    if (idx >= TRACKS.length) { btn.style.display = "none"; return; } /* ни одного файла нет — кнопка прячется */
+    audio.src = TRACKS[idx];
+  }
+  audio.addEventListener("error", function () { idx++; tryLoad(); });
+  /* трек закончился — плавно переходим к следующему */
+  audio.addEventListener("ended", function () {
+    idx = (idx + 1) % TRACKS.length;
+    audio.src = TRACKS[idx];
+    audio.play().catch(function(){});
+  });
 
   function play() {
     audio.play().then(function () {
-      started = true;
+      started = true; ready = true;
       btn.classList.remove("off");
     }).catch(function () {});
   }
@@ -808,6 +828,8 @@ body.xmas-on header{top:34px}
     e.stopPropagation();
     if (audio.paused) { play(); } else { audio.pause(); btn.classList.add("off"); }
   });
+
+  tryLoad();
 })();
 </script>
 <!-- /ФОНОВАЯ МУЗЫКА -->
