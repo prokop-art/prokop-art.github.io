@@ -171,8 +171,6 @@ video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
 <meta property="og:title" content="Реставрация и оцифровка фото и видео — Свободный">
 <meta property="og:description" content="Вернём цвет и чёткость старым фото, оцифруем кассеты, оживим снимки. Результат до оплаты.">
 <meta property="og:image" content="https://prokop-art.github.io/cover2026.jpg">
-
-
 <meta property="og:url" content="https://prokop-art.github.io/">
 <meta property="og:locale" content="ru_RU">
 <script type="application/ld+json">
@@ -223,6 +221,7 @@ video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
         <li><a href="#prices">Цены</a></li>
         <li><a href="#order">Заказать</a></li>
         <li><a href="#news">Новости</a></li>
+        <li><a href="#water">Вода</a></li>
         <li><a href="#contacts">Контакты</a></li>
       </ul>
     </nav>
@@ -367,6 +366,53 @@ video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
 </section>
 
 
+<!-- ВОДА В СВОБОДНОМ -->
+<section id="water" style="background:var(--cream);border-radius:14px;margin:0 20px;padding:34px 22px;border:1px solid rgba(184,134,11,.35)">
+  <h2 class="sec-title" style="font-size:1.9rem">💧 Вода в Свободном</h2>
+  <p class="sec-sub">Отключили воду? Здесь — куда звонить и что делать.</p>
+  <div style="max-width:760px;margin:0 auto">
+    <div class="water-phone"><span>🚨 Единая дежурная служба (ЕДДС)</span><a href="tel:112">112</a></div>
+    <div class="water-phone"><span>🚿 ООО «Дельта» (водоканал) — аварийная</span><a href="tel:+74164335474">+7 (41643) 3-54-74</a></div>
+    <div class="water-phone"><span>🏛 Управление ЖКХ администрации города</span><a href="tel:+74164335085">+7 (41643) 3-50-85</a></div>
+    <ul class="water-tips">
+      <li>Сначала позвоните в ЕДДС или водоканалу — сообщите адрес и что воды нет.</li>
+      <li>Проверьте кран на вводе в квартиру — иногда перекрывают стояк.</li>
+      <li>Спросите соседей: если воды нет у всех — это авария на сети, заявка уже идёт.</li>
+      <li>Сохраняйте воду про запас: при крупных авариях подвоз бывает не сразу.</li>
+    </ul>
+    <p class="water-links">Официальные объявления: <a href="https://svob.amurobl.ru" target="_blank" rel="noopener">сайт администрации</a> · <a href="https://vk.ru/club211558367" target="_blank" rel="noopener">ВКонтакте администрации города</a></p>
+    <button class="btn" id="water-share" type="button">📢 Поделиться этой информацией</button>
+  </div>
+</section>
+
+<style>
+.water-phone{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #e9e5de;border-radius:10px;padding:12px 16px;margin-bottom:10px;flex-wrap:wrap}
+.water-phone span{font-size:.95rem}
+.water-phone a{font-weight:700;color:var(--accent);white-space:nowrap}
+.water-tips{margin:16px 0;padding:0}
+.water-tips li{padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed rgba(43,33,24,.12);font-size:.95rem}
+.water-tips li::before{content:"✦";position:absolute;left:2px;color:var(--accent)}
+.water-links{font-size:.9rem;margin:14px 0 18px}
+.water-links a{color:var(--accent);text-decoration:underline}
+</style>
+
+<script>
+(function(){
+  var btn=document.getElementById("water-share");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    var text="Вода в Свободном: куда звонить при отключении — телефоны ЕДДС, водоканала и ЖКХ:";
+    var url="https://prokop-art.github.io/#water";
+    var links=["https://wa.me/?text="+encodeURIComponent(text+" "+url),
+               "https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(text),
+               "https://max.ru/:share?text="+encodeURIComponent(text+" "+url)];
+    var w=window.open(links[0],"_blank");
+    if(!w)window.open(links[1],"_blank");
+  });
+})();
+</script>
+<!-- /ВОДА В СВОБОДНОМ -->
+
 <section id="news">
   <div class="container">
     <h2 class="sec-title">Новости Свободного и области</h2>
@@ -376,6 +422,44 @@ video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
     <div class="news-tools">Источники: «Порт Амур», «Амур.инфо», «Амурская правда», «Зейские огни» (gzt-sv.ru), сводка Google Новостей.</div>
   </div>
 </section>
+
+<!-- НОВОСТИ О ВОДЕ -->
+<section id="water-news">
+  <div class="container">
+    <h2 class="sec-title" style="font-size:1.7rem">Вода и аварии — свежие новости</h2>
+    <div id="water-grid" class="news-grid" style="margin-top:18px"></div>
+    <p class="news-tools">Обновляется автоматически из тех же источников, что и общий блок новостей.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var KEYS=["вод","авари","порыв","отключ","котельн","теплосет","коммуналь"];
+  var grid=document.getElementById("water-grid");
+  if(!grid)return;
+  function render(items){
+    var hits=items.filter(function(n){
+      var t=((n.title||"")+" "+(n.summary||"")).toLowerCase();
+      return KEYS.some(function(k){return t.indexOf(k)!==-1;});
+    }).slice(0,6);
+    if(!hits.length){grid.innerHTML='<div class="news-empty">Пока аварийных новостей нет — вода в порядке 💧</div>';return;}
+    grid.innerHTML=hits.map(function(n){
+      return '<div class="news-card"><div class="news-src">'+(n.source||"")+'</div>'+
+        '<a href="'+(n.link||"#")+'" target="_blank" rel="noopener">'+(n.title||"")+'</a>'+
+        '<div class="news-time">'+(n.date||n.pubDate||"")+'</div></div>';
+    }).join("");
+  }
+  fetch("news.json?ts="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(data){render(Array.isArray(data)?data:(data.items||[]));})
+    .catch(function(){
+      grid.innerHTML='<div class="news-empty">Новости пока не загрузились — обновите страницу.</div>';
+    });
+})();
+</script>
+<!-- /НОВОСТИ О ВОДЕ -->
+
+
 
 <section class="freelance">
   <div class="container">
@@ -405,6 +489,64 @@ video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
     </div>
   </div>
 </section>
+
+<!-- ПОДЕЛИТЬСЯ -->
+<div class="share-bar">
+  <p class="share-title">Понравилось? Поделитесь с теми, кто тоже хранит семейную память:</p>
+  <div class="share-row">
+    <a class="share-btn sb-wa" data-share="wa" href="#">WhatsApp</a>
+    <a class="share-btn sb-max" data-share="max" href="#">Max</a>
+    <a class="share-btn sb-tg" data-share="tg" href="#">Telegram</a>
+    <a class="share-btn sb-vk" data-share="vk" href="#">ВКонтакте</a>
+    <a class="share-btn sb-ok" data-share="ok" href="#">Одноклассники</a>
+    <button class="share-btn sb-copy" id="copyLink" type="button">Скопировать ссылку</button>
+  </div>
+</div>
+
+<style>
+.share-bar{max-width:820px;margin:40px auto 0;padding:0 20px;text-align:center}
+.share-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--text);margin-bottom:14px}
+.share-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.share-btn{display:inline-block;padding:10px 20px;border-radius:24px;text-decoration:none;font-size:.95rem;font-weight:500;color:#fff;border:none;cursor:pointer;transition:transform .15s,opacity .15s}
+.share-btn:hover{transform:translateY(-2px);opacity:.9}
+.sb-wa{background:#25D366}
+.sb-max{background:#7C4DFF}
+.sb-tg{background:#2AABEE}
+.sb-vk{background:#0077FF}
+.sb-ok{background:#EE8208}
+.sb-copy{background:var(--accent)}
+</style>
+
+<script>
+(function(){
+  var TEXT="Реставрация и оцифровка фото и видео в Свободном — результат до оплаты:";
+  var url=location.href.split("#")[0];
+  var enc=encodeURIComponent;
+  var links={
+    wa:"https://wa.me/?text="+enc(TEXT+" "+url),
+    max:"https://max.ru/:share?text="+enc(TEXT+" "+url),
+    tg:"https://t.me/share/url?url="+enc(url)+"&text="+enc(TEXT),
+    vk:"https://vk.com/share.php?url="+enc(url),
+    ok:"https://connect.ok.ru/offer?url="+enc(url)+"&title="+enc(TEXT)
+  };
+  document.querySelectorAll(".share-btn[data-share]").forEach(function(a){
+    a.href=links[a.dataset.share];
+    a.target="_blank";
+    a.rel="noopener";
+  });
+  var btn=document.getElementById("copyLink");
+  if(btn)btn.addEventListener("click",function(){
+    var done=function(){btn.textContent="Скопировано!";setTimeout(function(){btn.textContent="Скопировать ссылку";},2000);};
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(done);}
+    else{
+      var ta=document.createElement("textarea");
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      document.execCommand("copy");document.body.removeChild(ta);done();
+    }
+  });
+})();
+</script>
+<!-- /ПОДЕЛИТЬСЯ -->
 
 <footer id="contacts">
   <div class="src-note">Фотографии на сайте взяты из интернета в свободном доступе и сгенерированы ИИ.</div>
@@ -592,4 +734,39 @@ body.xmas-on header{top:34px}
   }catch(e){}
 })();
 </script>
+
+<!-- ФОНОВАЯ МУЗЫКА -->
+<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+<button id="music-btn" title="Музыка вкл/выкл">♪</button>
+
+<style>
+#music-btn{position:fixed;right:16px;bottom:16px;z-index:1500;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid var(--accent2);font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .15s}
+#music-btn:hover{transform:scale(1.08)}
+#music-btn.off{opacity:.45}
+</style>
+
+<script>
+(function(){
+  var audio=document.getElementById("bg-music");
+  var btn=document.getElementById("music-btn");
+  var started=false;
+  function play(){
+    audio.play().then(function(){started=true;btn.classList.remove("off");}).catch(function(){});
+  }
+  function firstTouch(){
+    if(!started)play();
+    document.removeEventListener("click",firstTouch);
+    document.removeEventListener("touchstart",firstTouch);
+    document.removeEventListener("scroll",firstTouch);
+  }
+  document.addEventListener("click",firstTouch);
+  document.addEventListener("touchstart",firstTouch);
+  document.addEventListener("scroll",firstTouch,{passive:true});
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();
+    if(audio.paused){play();}else{audio.pause();btn.classList.add("off");}
+  });
+})();
+</script>
+<!-- /ФОНОВАЯ МУЗЫКА -->
 </body></html>
