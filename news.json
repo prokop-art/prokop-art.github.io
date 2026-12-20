@@ -1,23 +1,95 @@
 {
- "updated": "2026-12-20T00:12:24.571181+00:00",
+ "updated": "2026-12-20T02:02:53.871315+00:00",
  "items": [
   {
    "source": "Зейские огни",
    "title": "Федеральный судья приступил к работе в Свободном",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQemV2bW5ZVWxpeEYwWU5fTDMzZ0JBQzBmY3JVSHF2LXg5MUw1cWg5bFI4S1ZESl9LV2VSeVVNWXVqNS16R1hEQzY4am82Mzl6WC1XSFRyN3o3eUw3ZHhZcVUzU3dBTGh1MEtVRFZUQ0JEbkxpSHo3NjR4SWRKVHVqVUtaTQ?oc=5",
+   "link": "https://www.gzt-sv.ru/news/256193-federalnyj-sudya-pristupil-rabote-svobodnom",
    "date": "2026-12-18T19:43:22+00:00"
   },
   {
    "source": "Свободный",
    "title": "Потоп в квартире в Свободном по вине управляющей компании обошелся ей в 575 000 рублей",
-   "link": "http://asn24.ru/news/society/potop-v-kvartire-v-svobodnom-po-vine-upravlyayushchey-kompanii-oboshelsya-ey-v-575-000-rubley-18-12-2026/",
+   "link": "https://asn24.ru/news/society/potop-v-kvartire-v-svobodnom-po-vine-upravlyayushchey-kompanii-oboshelsya-ey-v-575-000-rubley-18-12-2026/",
    "date": "2026-12-18T08:04:00+00:00"
   },
   {
    "source": "Амурская область",
+   "title": "Более 130 домов Благовещенска без отопления: для их жильцов открыли горячую линию (ФОТО)",
+   "link": "https://asn24.ru/news/zkh/bolee-130-domov-blagoveshchenska-bez-otopleniya-dlya-ikh-zhiltsov-otkryli-goryachuyu-liniyu-foto-20-12-2026/",
+   "date": "2026-12-20T01:16:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Арктические воробьи прилетели в Амурскую область",
+   "link": "https://portamur.ru/news/detail/arkticheskie-vorobi-prileteli-v-amurskuyu-oblast//",
+   "date": "2026-12-20T02:00:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Сова поймала белку днём прямо во дворе многоэтажки в Свободном",
+   "link": "https://www.gzt-sv.ru/news/256191-sova-pojmala-belku-dnyom-pryamo",
+   "date": "2026-12-18T19:27:07+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Перебегал на красный свет: утром в Благовещенске был насмерть сбит 76-летний мужчина (ФОТО)",
+   "link": "https://asn24.ru/news/crime/perebegal-na-krasnyy-svet-utrom-v-blagoveshchenske-byl-nasmert-sbit-76-letniy-muzhchina-foto-20-12-2026/",
+   "date": "2026-12-20T00:55:11+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Тепловые пушки раздадут благовещенцам, оставшимся без отопления",
+   "link": "https://portamur.ru/news/detail/teplovyie-pushki-razdadut-blagoveschentsam-ostavshimsya-bez-otopleniya//",
+   "date": "2026-12-20T01:19:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Видеть за каждой записью судьбу человека важно для сотрудников отдела ЗАГС в Свободном",
+   "link": "https://www.gzt-sv.ru/news/256160-videt-kazhdoj-zapisyu-sudbu-cheloveka",
+   "date": "2026-12-17T11:08:30+00:00"
+  },
+  {
+   "source": "Амурская область",
    "title": "Новый порыв на сетях на улице Комсомольской в Благовещенске: 99 зданий без отопления (ФОТО)",
-   "link": "http://asn24.ru/news/zkh/novyy-poryv-na-setyakh-na-ulitse-komsomolskoy-v-blagoveshchenske-99-zdaniy-bez-otopleniya-foto-20-12-2026/",
+   "link": "https://asn24.ru/news/zkh/novyy-poryv-na-setyakh-na-ulitse-komsomolskoy-v-blagoveshchenske-99-zdaniy-bez-otopleniya-foto-20-12-2026/",
    "date": "2026-12-20T00:11:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Василий Орлов поздравил амурчан с днем образования области",
+   "link": "https://portamur.ru/news/detail/vasiliy-orlov-pozdravil-amurchan-s-dnem-obrazovaniya-oblasti//",
+   "date": "2026-12-20T01:02:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "В Свободном возбуждено уголовное дело о неоднократной демонстрации символики экстремистской организации",
+   "link": "https://www.gzt-sv.ru/news/256184-svobodnom-vozbuzhdeno-ugolovnoe-delo-neodnokratnoj",
+   "date": "2026-12-17T10:38:09+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Пазл выходного дня на АСН24",
+   "link": "https://asn24.ru/news/top/pazl-vykhodnogo-dnya-na-asn24-20-12-2026/",
+   "date": "2026-12-19T23:28:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Глава СК заинтересовался отсутствием автобусного сообщения в амурской Владимировке",
+   "link": "https://portamur.ru/news/detail/glava-sk-zainteresovalsya-otsutstviem-avtobusnogo-soobscheniya-v-amurskoy-vladimirovke//",
+   "date": "2026-12-20T00:35:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "В Свободном наградили победителей городского конкурса «Дыхание зимы»",
+   "link": "https://www.gzt-sv.ru/news/256167-svobodnom-nagradili-pobeditelej-gorodskogo-konkursa",
+   "date": "2026-12-17T09:47:13+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "Гороскоп на 20 декабря: Львы проявляют романтическую натуру, а Водолеи сдерживают наплыв эмоций",
+   "link": "https://asn24.ru/news/culture/goroskop-na-20-dekabrya-lvy-proyavlyayut-romanticheskuyu-naturu-a-vodolei-sderzhivayut-naplyv-emotsi-18-12-2026/",
+   "date": "2026-12-19T15:10:00+00:00"
   },
   {
    "source": "Порт Амур",
@@ -27,15 +99,15 @@
   },
   {
    "source": "Зейские огни",
-   "title": "Сова поймала белку днём прямо во дворе многоэтажки в Свободном",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE80TEdDTllSXzhLckZfY3h6Qk1PbnVpWWhuclFlQ1BBLWZTVUlKV2tCNjJYUXlXdkhLLTc3WlQ4cjBZbkYwZVZNVE5KQVdscFo2anhrdmREN0R3SFExUUw5X2VXenMycWlHeU9kcHVwek91LTg?oc=5",
-   "date": "2026-12-18T19:27:07+00:00"
+   "title": "Миллион за третьего ребёнка: на Амурском ГХК выплатили первый корпоративный маткапитал",
+   "link": "https://www.gzt-sv.ru/news/256165-tretego-rebyonka-amurskom-ghk-vyplatili",
+   "date": "2026-12-17T09:08:51+00:00"
   },
   {
    "source": "Амурская область",
-   "title": "Пазл выходного дня на АСН24",
-   "link": "http://asn24.ru/news/top/pazl-vykhodnogo-dnya-na-asn24-20-12-2026/",
-   "date": "2026-12-19T23:28:00+00:00"
+   "title": "Служебный пес унюхал наркотики у пассажира на ж/д вокзале Благовещенска",
+   "link": "https://asn24.ru/news/crime/sluzhebnyy-pes-unyukhal-narkotiki-u-passazhira-na-zh-d-vokzale-blagoveshchenska--19-12-2026/",
+   "date": "2026-12-19T12:00:00+00:00"
   },
   {
    "source": "Порт Амур",
@@ -45,15 +117,15 @@
   },
   {
    "source": "Зейские огни",
-   "title": "Видеть за каждой записью судьбу человека важно для сотрудников отдела ЗАГС в Свободном",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBOOUtXb0Z3bUNqQjFnMW1sNl9sb1J3LXRxY1hlajF6VTcwTV80X3RUaWsxeTFIZUNZTjZaSW96TUxqd3JCbHBEejUxMXFZeWVvd2JmV3Fudl9obW9qOTd4dGFoeWJIMUFLWFl0Qy1YUU8tUklXeWhwUW01VQ?oc=5",
-   "date": "2026-12-17T11:08:30+00:00"
+   "title": "Новорождённую в Свободном назвали Ассоль в честь героини романа «Алые паруса»",
+   "link": "https://www.gzt-sv.ru/news/256163-novorozhdyonnuyu-svobodnom-nazvali-assol-chest",
+   "date": "2026-12-17T08:08:40+00:00"
   },
   {
    "source": "Амурская область",
-   "title": "Гороскоп на 20 декабря: Львы проявляют романтическую натуру, а Водолеи сдерживают наплыв эмоций",
-   "link": "http://asn24.ru/news/culture/goroskop-na-20-dekabrya-lvy-proyavlyayut-romanticheskuyu-naturu-a-vodolei-sderzhivayut-naplyv-emotsi-18-12-2026/",
-   "date": "2026-12-19T15:10:00+00:00"
+   "title": "Молодой амурчанин «накатал» на машине без бампера и страховки восемь протоколов (ФОТО)",
+   "link": "https://asn24.ru/news/society/molodoy-amurchanin-nakatal-na-mashine-bez-bampera-i-strakhovki-vosem-protokolov-foto-19-12-2026/",
+   "date": "2026-12-19T10:33:00+00:00"
   },
   {
    "source": "Порт Амур",
@@ -63,93 +135,21 @@
   },
   {
    "source": "Зейские огни",
-   "title": "В Свободном возбуждено уголовное дело о неоднократной демонстрации символики экстремистской организации",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQXBKZ2dfSUhWMUpxd0FTbGdCZUpEMlZxUl9QbWh6MU4ybFpMSThBdFRDelluTG9aLXNlY0pZTkwyeGNHcjZ6bGoyY1JGUGFobXRCRkw1aC1jNTFLb1VUQ2QzbVlHc3NTWTZ1NXJFRThZdUJyWlJyUnhiMXJ1MTB4Vk5ZRVlpQzE0S3Mzag?oc=5",
-   "date": "2026-12-17T10:38:09+00:00"
+   "title": "Вячеслав Логинов: «Сделан важный шаг в профилактике онкологических заболеваний»",
+   "link": "https://www.gzt-sv.ru/news/256161-vyacheslav-loginov-sdelan-vazhnyj-shag",
+   "date": "2026-12-16T16:09:45+00:00"
   },
   {
    "source": "Амурская область",
-   "title": "Служебный пес унюхал наркотики у пассажира на ж/д вокзале Благовещенска",
-   "link": "http://asn24.ru/news/crime/sluzhebnyy-pes-unyukhal-narkotiki-u-passazhira-na-zh-d-vokzale-blagoveshchenska--19-12-2026/",
-   "date": "2026-12-19T12:00:00+00:00"
+   "title": "Читатели АСН24 предпочитают искусственные елки живым: итоги опроса (ФОТО)",
+   "link": "https://asn24.ru/news/top/chitateli-asn24-predpochitayut-iskusstvennye-elki-zhivym-itogi-oprosa-foto-19-12-2026/",
+   "date": "2026-12-19T09:02:00+00:00"
   },
   {
    "source": "Порт Амур",
    "title": "В Приамурье с врача, попавшегося на взятках, взыскали сумму нелегального «заработка»",
    "link": "https://portamur.ru/news/detail/v-priamure-s-vracha-popavshegosya-na-vzyatkah-vzyiskali-summu-nelegalnogo-zarabotka//",
    "date": "2026-12-19T23:05:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "В Свободном наградили победителей городского конкурса «Дыхание зимы»",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZllsZ1RrY1FYaHhjbE9wYlI4di1RYnhNTUFmcFFxVVh6Z3A5bnMwRWVlTi1KV2s4Ymk3RHU4bVJNQnpicVJvQU9pcC1qSWpyeWg4WW1Pdl9YTzh4VktxOGYtc1JRSTNrYUxDVG9sWFIwNWhhS0VZcXZxanFHWDQ2ZzhfZmVwb3cwdGVDY3B3?oc=5",
-   "date": "2026-12-17T09:47:13+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Молодой амурчанин «накатал» на машине без бампера и страховки восемь протоколов (ФОТО)",
-   "link": "http://asn24.ru/news/society/molodoy-amurchanin-nakatal-na-mashine-bez-bampera-i-strakhovki-vosem-protokolov-foto-19-12-2026/",
-   "date": "2026-12-19T10:33:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Индекс оливье в Приамурье оказался одним из самых низких на ДВ",
-   "link": "https://portamur.ru/news/detail/indeks-olive-v-priamure-okazalsya-odnim-iz-samyih-nizkih-na-dv//",
-   "date": "2026-12-19T22:42:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Миллион за третьего ребёнка: на Амурском ГХК выплатили первый корпоративный маткапитал",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5taURabklWcVRpdmtGYm0zZ3I4anhTdUFMOE0wWUFWZ084OUZZZkVoRHVqVTgxWVdwOE5OMHF2cW9TVWNjZElGNEZ4RGpNd3VidzlHVE1vblRZcjY3dkt3dGRyQ1JWVnhmVmE2SGhWbGwwQWZENmRIcnYtZzlTZw?oc=5",
-   "date": "2026-12-17T09:08:51+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Читатели АСН24 предпочитают искусственные елки живым: итоги опроса (ФОТО)",
-   "link": "http://asn24.ru/news/top/chitateli-asn24-predpochitayut-iskusstvennye-elki-zhivym-itogi-oprosa-foto-19-12-2026/",
-   "date": "2026-12-19T09:02:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Близнецам стоит держать ногу на тормозе, Весов все время будет что-то отвлекать",
-   "link": "https://portamur.ru/news/detail/bliznetsam-stoit-derjat-nogu-na-tormoze-vesov-vse-vremya-budet-chto-to-otvlekat//",
-   "date": "2026-12-19T15:33:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Новорождённую в Свободном назвали Ассоль в честь героини романа «Алые паруса»",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQb1VCa3F2X09BNmJGZjkyc3pydzhveGV5b2pYZG1rWGgwWmZWemgxeTVQb2JMYnNtT1hkSjNtbFNpdDVzUzhTaDBRRmh5NHNXdUxzcEFmeVB5d3NFeG80alEtbU1zZ3Vtelp1YkxjNERTSVZPUnBaRG4zd01rZ3VVWTVCVk1hcjg?oc=5",
-   "date": "2026-12-17T08:08:40+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Погибшего мужчину обнаружили после пожара в частном доме в Приамурье (ФОТО, ВИДЕО)",
-   "link": "http://asn24.ru/news/crime/pogibshego-muzhchinu-obnaruzhili-posle-pozhara-v-chastnom-dome-v-blagoveshchenske-foto-video-19-12-2026/",
-   "date": "2026-12-19T07:28:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Коммунальщики завершили сварочные работы на теплосети в Благовещенске",
-   "link": "https://portamur.ru/news/detail/kommunalschiki-zavershili-svarochnyie-rabotyi-na-teploseti-v-blagoveschenske//",
-   "date": "2026-12-19T11:30:00+00:00"
-  },
-  {
-   "source": "Зейские огни",
-   "title": "Вячеслав Логинов: «Сделан важный шаг в профилактике онкологических заболеваний»",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAtVk4tbmRQWmR5NjlvRjlXVDB2RDNwWWVrVkdzRlNhWFFZUm9pRFRlWndVMWVBRDV6TGxjV2pFTXNsc0Z4NERYTGVxbzA0Q01neE1mOF83LThlMzJfSWQ4ZGtDU3hsbzZJdFAzcS1HMmR0X0Fkell1azFPanQ?oc=5",
-   "date": "2026-12-16T16:09:45+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "«К ночи отопление вернется»: что известно о двух порывах на теплосетях в Благовещенске (ФОТО, ОБНОВЛЕНО)",
-   "link": "http://asn24.ru/news/zkh/k-nochi-otoplenie-vernetsya-chto-izvestno-o-dvukh-poryvakh-na-teplosetyakh-v-blagoveshchenske-foto-19-12-2026/",
-   "date": "2026-12-19T05:54:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Больше 100 мероприятий провели в Благовещенске для молодежи",
-   "link": "https://portamur.ru/news/detail/bolshe-meropriyatiy-proveli-v-blagoveschenske-dlya-molodeji//",
-   "date": "2026-12-19T11:16:00+00:00"
   }
  ],
  "errors": []
