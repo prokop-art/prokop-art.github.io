@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-24T09:24:21.126240+00:00",
+ "updated": "2026-12-24T10:02:41.121541+00:00",
  "items": [
+  {
+   "source": "Зейские огни",
+   "title": "Губернатор Приамурья Василий Орлов посетил новые объекты Свободного",
+   "link": "https://www.gzt-sv.ru/news/256363-gubernator-priamurya-vasilij-orlov-posetil-2",
+   "date": "2026-12-24T09:37:07+00:00"
+  },
   {
    "source": "Свободный",
    "title": "Сирота из Свободного отсудила у администрации положенное жилье",
@@ -9,15 +15,21 @@
   },
   {
    "source": "Амурская область",
-   "title": "Красная икра, яйца и билеты: что подорожало в Приамурье в ноябре (ИНФОГРАФИКА)",
-   "link": "https://asn24.ru/news/economic/krasnaya-ikra-yaytsa-i-bilety-chto-podorozhalo-v-priamure-v-noyabre-infografika-24-12-2026/",
-   "date": "2026-12-24T09:09:00+00:00"
+   "title": "В Благовещенске пожарные спасли 13 человек из горящей пятиэтажки (ВИДЕО)",
+   "link": "https://asn24.ru/news/crime/v-blagoveshchenske-pozharnye-spasli-13-chelovek-iz-goryashchey-pyatietazhki-video-24-12-2026/",
+   "date": "2026-12-24T09:50:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Благовещенский студент стал одним из сильнейших по информационной безопасности",
-   "link": "https://portamur.ru/news/detail/blagoveschenskiy-student-stal-odnim-iz-silneyshih-po-informatsionnoy-bezopasnosti//",
-   "date": "2026-12-24T09:12:00+00:00"
+   "title": "Амурские аграрии получили ключи от коттеджей",
+   "link": "https://portamur.ru/news/detail/amurskie-agrarii-poluchili-klyuchi-ot-kottedjey//",
+   "date": "2026-12-24T10:00:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "В Свободном активно ведётся трудоустройство безработных граждан",
+   "link": "https://www.gzt-sv.ru/news/256338-svobodnom-aktivno-vedyotsya-trudoustrojstvo-bezrabotnyh",
+   "date": "2026-12-24T09:05:40+00:00"
   },
   {
    "source": "Свободный",
@@ -27,15 +39,39 @@
   },
   {
    "source": "Амурская область",
+   "title": "Красная икра, яйца и билеты: что подорожало в Приамурье в ноябре (ИНФОГРАФИКА)",
+   "link": "https://asn24.ru/news/economic/krasnaya-ikra-yaytsa-i-bilety-chto-podorozhalo-v-priamure-v-noyabre-infografika-24-12-2026/",
+   "date": "2026-12-24T09:09:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "В Хинганском заповеднике Приамурья в 2026 году вывели девять журавлят",
+   "link": "https://portamur.ru/news/detail/v-hinganskom-zapovednike-priamurya-v-godu-vyiveli-devyat-juravlyat//",
+   "date": "2026-12-24T09:47:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Круглосуточное дежурство спасателей организовано в дни зимних праздников на площади в Свободном",
+   "link": "https://www.gzt-sv.ru/news/256336-kruglosutochnoe-dezhurstvo-spasatelej-organizovano-dni",
+   "date": "2026-12-24T08:58:19+00:00"
+  },
+  {
+   "source": "Амурская область",
    "title": "Дольщик подождет: строительным компаниям разрешили не платить неустойки до 2029 года (ФОТО)",
    "link": "https://asn24.ru/news/economic/dolshchik-podozhdet-stroitelnym-kompaniyam-razreshili-ne-platit-neustoyki-do-2029-goda-24-12-2026/",
    "date": "2026-12-24T08:00:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Амурчанин обокрал соседку-пенсионерку, пока та спала",
-   "link": "https://portamur.ru/news/detail/amurchanin-obokral-sosedku-pensionerku-poka-ta-spala//",
-   "date": "2026-12-24T08:46:00+00:00"
+   "title": "В Свободном студенты «нарисовали» ледовую открытку",
+   "link": "https://portamur.ru/news/detail/v-svobodnom-studentyi-narisovali-ledovuyu-otkryitku//",
+   "date": "2026-12-24T09:29:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Более 700 многодетных семей в Свободном получают социальную поддержку государства",
+   "link": "https://www.gzt-sv.ru/news/256337-700-mnogodetnyh-semej-svobodnom-poluchayut",
+   "date": "2026-12-24T08:44:56+00:00"
   },
   {
    "source": "Амурская область",
@@ -45,9 +81,15 @@
   },
   {
    "source": "Порт Амур",
-   "title": "Премии получили 40 одаренных детей Благовещенска",
-   "link": "https://portamur.ru/news/detail/premii-poluchili-odarennyih-detey-blagoveschenska//",
-   "date": "2026-12-24T08:35:00+00:00"
+   "title": "Благовещенский студент стал одним из сильнейших по информационной безопасности",
+   "link": "https://portamur.ru/news/detail/blagoveschenskiy-student-stal-odnim-iz-silneyshih-po-informatsionnoy-bezopasnosti//",
+   "date": "2026-12-24T09:12:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Бренд Свободного отмечен Дипломом в числе других наград губернатора Приамурья городу",
+   "link": "https://www.gzt-sv.ru/news/256335-brend-svobodnogo-otmechen-diplomom-chisle",
+   "date": "2026-12-24T08:35:06+00:00"
   },
   {
    "source": "Амурская область",
@@ -57,9 +99,15 @@
   },
   {
    "source": "Порт Амур",
-   "title": "В Пpиамуpьe peзко вырос импoрт цвeтов из Китая",
-   "link": "https://portamur.ru/news/detail/v-ppiamupe-pezko-vyiros-import-tsvetov-iz-kitaya//",
-   "date": "2026-12-24T08:30:00+00:00"
+   "title": "Амурчанин обокрал соседку-пенсионерку, пока та спала",
+   "link": "https://portamur.ru/news/detail/amurchanin-obokral-sosedku-pensionerku-poka-ta-spala//",
+   "date": "2026-12-24T08:46:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Новогодняя акция «Дед Мороз в каждый дом!» исполнит мечты свободненских детей",
+   "link": "https://www.gzt-sv.ru/news/256332-novogodnyaya-aktsiya-ded-moroz-kazhdyj-3",
+   "date": "2026-12-23T21:31:00+00:00"
   },
   {
    "source": "Амурская область",
@@ -69,9 +117,15 @@
   },
   {
    "source": "Порт Амур",
-   "title": "В Благовещенске из пятиэтажки, где произошел пожар, спасли 13 человек",
-   "link": "https://portamur.ru/news/detail/v-blagoveschenske-iz-pyatietajki-gde-proizoshel-pojar-spasli-chelovek//",
-   "date": "2026-12-24T08:24:00+00:00"
+   "title": "Премии получили 40 одаренных детей Благовещенска",
+   "link": "https://portamur.ru/news/detail/premii-poluchili-odarennyih-detey-blagoveschenska//",
+   "date": "2026-12-24T08:35:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Команда фонда «Детство» побывала с подарками в Свободном",
+   "link": "https://www.gzt-sv.ru/news/256315-komanda-fonda-detstvo-pobyvala-podarkami",
+   "date": "2026-12-23T13:09:23+00:00"
   },
   {
    "source": "Амурская область",
@@ -81,9 +135,15 @@
   },
   {
    "source": "Порт Амур",
-   "title": "В Приамурье серьезно пострадал работник КФХ",
-   "link": "https://portamur.ru/news/detail/v-priamure-serezno-postradal-rabotnik-kfh//",
-   "date": "2026-12-24T08:16:00+00:00"
+   "title": "В Пpиамуpьe peзко вырос импoрт цвeтов из Китая",
+   "link": "https://portamur.ru/news/detail/v-ppiamupe-pezko-vyiros-import-tsvetov-iz-kitaya//",
+   "date": "2026-12-24T08:30:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Боксёры клуба «Легенда» боролись за призовые места на ринге в Благовещенске и Свободном",
+   "link": "https://www.gzt-sv.ru/news/256322-boksyory-kluba-legenda-borolis-prizovye",
+   "date": "2026-12-23T12:18:38+00:00"
   },
   {
    "source": "Амурская область",
@@ -93,25 +153,10 @@
   },
   {
    "source": "Порт Амур",
-   "title": "В Благовещенске устроят тотальные проверки водителей",
-   "link": "https://portamur.ru/news/detail/v-blagoveschenske-ustroyat-totalnyie-proverki-voditeley//",
-   "date": "2026-12-24T08:10:00+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Инвестиции амурских компаний в виртуальные АТС выросли в 1,7 раза",
-   "link": "https://asn24.ru/news/society/investitsii-amurskikh-kompaniy-v-virtualnye-ats-vyrosli-v-1-7-raza-24-12-2026/",
-   "date": "2026-12-24T06:32:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Заключенный в колонии Благовещенска нашел сверток с наркотиком и спрятал в столовой",
-   "link": "https://portamur.ru/news/detail/zaklyuchennyiy-v-kolonii-blagoveschenska-nashel-svertok-s-narkotikom-i-spryatal-v-stolovoy//",
-   "date": "2026-12-24T07:49:00+00:00"
+   "title": "В Благовещенске из пятиэтажки, где произошел пожар, спасли 13 человек",
+   "link": "https://portamur.ru/news/detail/v-blagoveschenske-iz-pyatietajki-gde-proizoshel-pojar-spasli-chelovek//",
+   "date": "2026-12-24T08:24:00+00:00"
   }
  ],
- "errors": [
-  "Зейские огни: https://news.google.com/rss/search?q=site%3Agzt-sv.ru%2Fnews&hl=ru&gl=RU&ceid=RU:ru -> HTTP 503",
-  "Зейские огни: https://www.gzt-sv.ru/ -> HTTP 403"
- ]
+ "errors": []
 }
