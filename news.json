@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-26T04:12:39.060125+00:00",
+ "updated": "2026-12-26T06:02:40.534450+00:00",
  "items": [
+  {
+   "source": "Зейские огни",
+   "title": "Программа СИБУРа по развитию Свободного отмечена премией ESG Excellence Awards 2026",
+   "link": "https://www.gzt-sv.ru/news/256394-programma-sibura-razvitiyu-svobodnogo-otmechena",
+   "date": "2026-12-25T08:58:56+00:00"
+  },
   {
    "source": "Свободный",
    "title": "«Запрещенка» в кармане: житель Свободного попал под суд за сбор и хранение конопли",
@@ -9,15 +15,21 @@
   },
   {
    "source": "Амурская область",
-   "title": "Прогноз погоды в Амурской области на 27 декабря (ПАЗЛ)",
-   "link": "https://asn24.ru/news/top/prognoz-pogody-v-amurskoy-oblasti-na-27-dekabrya-pazl-26-12-2026/",
-   "date": "2026-12-26T03:21:00+00:00"
+   "title": "Почти 500 благовещенцев прошли по набережной, чтобы активно проводить уходящий год (ФОТО)",
+   "link": "https://asn24.ru/news/society/pochti-500-blagoveshchentsev-proshli-po-naberezhnoy-chtoby-aktivno-provodit-ukhodyashchiy-god-foto-26-12-2026/",
+   "date": "2026-12-26T05:54:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Сияющие одуванчики «расцвели» на новогодней площади в Серышеве",
-   "link": "https://portamur.ru/news/detail/siyayuschie-oduvanchiki-rastsveli-na-novogodney-ploschadi-v-seryisheve//",
-   "date": "2026-12-26T03:46:00+00:00"
+   "title": "В воскресенье в Приамурье — снова лютые морозы до -45°",
+   "link": "https://portamur.ru/news/detail/v-voskresene-v-priamure-snova-lyutyie-morozyi-do//",
+   "date": "2026-12-26T05:56:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "88-летний волонтёр из Свободного остаётся на «боевом» посту даже в праздники",
+   "link": "https://www.gzt-sv.ru/news/256383-88-letnij-volontyor-svobodnogo-ostayotsya",
+   "date": "2026-12-24T20:27:45+00:00"
   },
   {
    "source": "Свободный",
@@ -27,15 +39,21 @@
   },
   {
    "source": "Амурская область",
-   "title": "В Магдагачинском округе почтальон получила условный срок за кражу 400 000 рублей пенсионных выплат",
-   "link": "https://asn24.ru/news/crime/v-magdagachinskom-okruge-pochtalon-poluchila-uslovnyy-srok-za-krazhu-400-000-rubley-pensionnykh-vypl-26-12-2026/",
-   "date": "2026-12-26T02:32:00+00:00"
+   "title": "Бассейн и велосипед: губернатор Приамурья снял три письма с «Елки желаний» в Москве (ВИДЕО)",
+   "link": "https://asn24.ru/news/society/basseyn-i-velosiped-gubernator-amurskoy-oblasti-snyal-tri-pisma-s-elki-zhelaniy-v-moskve-video-26-12-2026/",
+   "date": "2026-12-26T04:29:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "Амурский центр организации дорожного движения начал следить за трассами с помощью дрона",
-   "link": "https://portamur.ru/news/detail/amurskiy-tsentr-organizatsii-dorojnogo-dvijeniya-nachal-sledit-za-trassami-s-pomoschyu-drona//",
-   "date": "2026-12-26T03:03:00+00:00"
+   "title": "Олег Имамеев встретился с вокалистами из хора «Детство»",
+   "link": "https://portamur.ru/news/detail/oleg-imameev-vstretilsya-s-vokalistami-iz-hora-detstvo//",
+   "date": "2026-12-26T05:14:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Молодые специалисты останутся работать на предприятиях Свободного",
+   "link": "https://www.gzt-sv.ru/news/256376-molodye-spetsialisty-ostanutsya-rabotat-predpriyatiyah",
+   "date": "2026-12-24T19:51:44+00:00"
   },
   {
    "source": "Свободный",
@@ -45,15 +63,57 @@
   },
   {
    "source": "Амурская область",
+   "title": "Прогноз погоды в Амурской области на 27 декабря (ПАЗЛ)",
+   "link": "https://asn24.ru/news/top/prognoz-pogody-v-amurskoy-oblasti-na-27-dekabrya-pazl-26-12-2026/",
+   "date": "2026-12-26T03:21:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "В Благовещенске подвели итоги муниципального этапа Всероссийской олимпиады",
+   "link": "https://portamur.ru/news/detail/v-blagoveschenske-podveli-itogi-munitsipalnogo-etapa-vserossiyskoy-olimpiadyi//",
+   "date": "2026-12-26T04:50:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Губернатор Приамурья Василий Орлов посетил новые объекты Свободного",
+   "link": "https://www.gzt-sv.ru/news/256363-gubernator-priamurya-vasilij-orlov-posetil-2",
+   "date": "2026-12-24T09:37:07+00:00"
+  },
+  {
+   "source": "Амурская область",
+   "title": "В Магдагачинском округе почтальон получила условный срок за кражу 400 000 рублей пенсионных выплат",
+   "link": "https://asn24.ru/news/crime/v-magdagachinskom-okruge-pochtalon-poluchila-uslovnyy-srok-za-krazhu-400-000-rubley-pensionnykh-vypl-26-12-2026/",
+   "date": "2026-12-26T02:32:00+00:00"
+  },
+  {
+   "source": "Порт Амур",
+   "title": "Для маленьких амурчан подготовили 400 подарков в рамках акции «Стань Дедом Морозом»",
+   "link": "https://portamur.ru/news/detail/dlya-malenkih-amurchan-podgotovili-podarkov-v-ramkah-aktsii-stan-dedom-morozom//",
+   "date": "2026-12-26T04:14:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "В Свободном активно ведётся трудоустройство безработных граждан",
+   "link": "https://www.gzt-sv.ru/news/256338-svobodnom-aktivno-vedyotsya-trudoustrojstvo-bezrabotnyh",
+   "date": "2026-12-24T09:05:40+00:00"
+  },
+  {
+   "source": "Амурская область",
    "title": "Нарушили больше 3 500 раз: рождественское перемирие в зоне СВО подошло к концу",
    "link": "https://asn24.ru/news/politics/narushili-bolshe-3-500-raz-rozhdestvenskoe-peremirie-v-zone-svo-podoshlo-k-kontsu-26-12-2026/",
    "date": "2026-12-26T01:34:00+00:00"
   },
   {
    "source": "Порт Амур",
-   "title": "20 юных талантов получили стипендии губернатора Амурской области",
-   "link": "https://portamur.ru/news/detail/yunyih-talantov-poluchili-stipendii-gubernatora-amurskoy-oblasti//",
-   "date": "2026-12-26T02:34:00+00:00"
+   "title": "Сияющие одуванчики «расцвели» на новогодней площади в Серышеве",
+   "link": "https://portamur.ru/news/detail/siyayuschie-oduvanchiki-rastsveli-na-novogodney-ploschadi-v-seryisheve//",
+   "date": "2026-12-26T03:46:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Круглосуточное дежурство спасателей организовано в дни зимних праздников на площади в Свободном",
+   "link": "https://www.gzt-sv.ru/news/256336-kruglosutochnoe-dezhurstvo-spasatelej-organizovano-dni",
+   "date": "2026-12-24T08:58:19+00:00"
   },
   {
    "source": "Амурская область",
@@ -63,9 +123,15 @@
   },
   {
    "source": "Порт Амур",
-   "title": "В казну Приамурья вернули более 160 миллионов рублей по антикоррупционным искам",
-   "link": "https://portamur.ru/news/detail/v-kaznu-priamurya-vernuli-bolee-millionov-rubley-po-antikorruptsionnyim-iskam//",
-   "date": "2026-12-26T02:05:00+00:00"
+   "title": "Амурский центр организации дорожного движения начал следить за трассами с помощью дрона",
+   "link": "https://portamur.ru/news/detail/amurskiy-tsentr-organizatsii-dorojnogo-dvijeniya-nachal-sledit-za-trassami-s-pomoschyu-drona//",
+   "date": "2026-12-26T03:03:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Более 700 многодетных семей в Свободном получают социальную поддержку государства",
+   "link": "https://www.gzt-sv.ru/news/256337-700-mnogodetnyh-semej-svobodnom-poluchayut",
+   "date": "2026-12-24T08:44:56+00:00"
   },
   {
    "source": "Амурская область",
@@ -75,9 +141,15 @@
   },
   {
    "source": "Порт Амур",
-   "title": "Три китайских бульдозера, незаконно попавшие в Благовещенск, направят на нужды СВО",
-   "link": "https://portamur.ru/news/detail/tri-kitayskih-buldozera-nezakonno-popavshie-v-blagoveschensk-napravyat-na-nujdyi-svo//",
-   "date": "2026-12-26T01:41:00+00:00"
+   "title": "20 юных талантов получили стипендии губернатора Амурской области",
+   "link": "https://portamur.ru/news/detail/yunyih-talantov-poluchili-stipendii-gubernatora-amurskoy-oblasti//",
+   "date": "2026-12-26T02:34:00+00:00"
+  },
+  {
+   "source": "Зейские огни",
+   "title": "Бренд Свободного отмечен Дипломом в числе других наград губернатора Приамурья городу",
+   "link": "https://www.gzt-sv.ru/news/256335-brend-svobodnogo-otmechen-diplomom-chisle",
+   "date": "2026-12-24T08:35:06+00:00"
   },
   {
    "source": "Амурская область",
@@ -87,37 +159,10 @@
   },
   {
    "source": "Порт Амур",
-   "title": "Василий Орлов в Москве присоединился к акции «Елка желаний»",
-   "link": "https://portamur.ru/news/detail/vasiliy-orlov-prisoedinilsya-k-blagotvoritelnoy-aktsii-elka-jelaniy//",
-   "date": "2026-12-26T01:16:00+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Суд присяжных отправил в колонию амурчанку, сожитель которой истек кровью после удара ножом",
-   "link": "https://asn24.ru/news/crime/sud-prisyazhnykh-otpravil-v-koloniyu-amurchanku-sozhitel-kotoroy-istek-krovyu-posle-udara-nozhom-25-12-2026/",
-   "date": "2026-12-25T12:51:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Благовещенцев ждет «Чудо в перьях» и «Изумрудный город»",
-   "link": "https://portamur.ru/news/detail/blagoveschentsev-jdet-chudo-v-peryah-i-izumrudnyiy-gorod//",
-   "date": "2026-12-26T00:39:00+00:00"
-  },
-  {
-   "source": "Амурская область",
-   "title": "Золотые и изумрудные: в Приамурье чествуют супругов, проживших вместе больше полувека (ФОТО)",
-   "link": "https://asn24.ru/news/society/zolotye-i-izumrudnye-v-priamure-chestvuyut-suprugov-prozhivshikh-vmeste-bolshe-poluveka-foto-25-12-2026/",
-   "date": "2026-12-25T12:00:00+00:00"
-  },
-  {
-   "source": "Порт Амур",
-   "title": "Владимир Путин подписал указ о призыве в армию в 2027 году",
-   "link": "https://portamur.ru/news/detail/vladimir-putin-podpisal-ukaz-o-prizyive-v-armiyu-v-godu//",
-   "date": "2026-12-26T00:25:00+00:00"
+   "title": "В казну Приамурья вернули более 160 миллионов рублей по антикоррупционным искам",
+   "link": "https://portamur.ru/news/detail/v-kaznu-priamurya-vernuli-bolee-millionov-rubley-po-antikorruptsionnyim-iskam//",
+   "date": "2026-12-26T02:05:00+00:00"
   }
  ],
- "errors": [
-  "Зейские огни: https://news.google.com/rss/search?q=site%3Agzt-sv.ru%2Fnews&hl=ru&gl=RU&ceid=RU:ru -> HTTP 503",
-  "Зейские огни: https://www.gzt-sv.ru/ -> HTTP 403"
- ]
+ "errors": []
 }
